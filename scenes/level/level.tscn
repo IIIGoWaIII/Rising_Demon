@@ -1,0 +1,2479 @@
+[gd_scene load_steps=56 format=3]
+
+[ext_resource type="Script" path="res://scenes/level/level.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="3_player"]
+[ext_resource type="PackedScene" path="res://scenes/ui/ui.tscn" id="4_ui"]
+[ext_resource type="Texture2D" path="res://assets/sprites/platforms/tree_platforms.png" id="1_tex"]
+[ext_resource type="Texture2D" path="res://assets/sprites/hell/fire_spritesheet.png" id="2_tex"]
+[ext_resource type="Texture2D" path="res://assets/sprites/platforms/destroyable.png" id="3_tex"]
+[ext_resource type="Texture2D" path="res://assets/sprites/hell/hell_platforms_spritesheet.png" id="4_tex"]
+[ext_resource type="Texture2D" path="res://assets/sprites/platforms/desert_platforms.png" id="5_tex"]
+[ext_resource type="Texture2D" path="res://assets/sprites/platforms/castle_platforms.png" id="6_tex"]
+[ext_resource type="Texture2D" path="res://assets/sprites/hell/wall_01 1.png" id="7_tex"]
+[ext_resource type="Texture2D" path="res://assets/sprites/UI/Triangle.png" id="8_tex"]
+[ext_resource type="Texture2D" path="res://assets/sprites/hell/lavafall_02.png" id="9_tex"]
+[ext_resource type="Texture2D" path="res://assets/sprites/hell/lavafall_01.png" id="10_tex"]
+[ext_resource type="Texture2D" path="res://assets/sprites/hell/hell_bg_sprites.png" id="11_tex"]
+[ext_resource type="Texture2D" path="res://assets/sprites/hell/wall_02 1.png" id="12_tex"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_trigger"]
+size = Vector2(6, 1)
+[sub_resource type="AtlasTexture" id="AtlasTexture_1"]
+atlas = ExtResource("1_tex")
+region = Rect2(83, 480, 43, 37)
+[sub_resource type="AtlasTexture" id="AtlasTexture_2"]
+atlas = ExtResource("2_tex")
+region = Rect2(53, 114, 9, 3)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3"]
+size = Vector2(1, 1)
+[sub_resource type="AtlasTexture" id="AtlasTexture_4"]
+atlas = ExtResource("3_tex")
+region = Rect2(147, 248, 42, 37)
+[sub_resource type="AtlasTexture" id="AtlasTexture_5"]
+atlas = ExtResource("4_tex")
+region = Rect2(293, 501, 74, 29)
+[sub_resource type="AtlasTexture" id="AtlasTexture_6"]
+atlas = ExtResource("3_tex")
+region = Rect2(143, 0, 18, 31)
+[sub_resource type="AtlasTexture" id="AtlasTexture_7"]
+atlas = ExtResource("4_tex")
+region = Rect2(310, 1, 27, 43)
+[sub_resource type="AtlasTexture" id="AtlasTexture_8"]
+atlas = ExtResource("5_tex")
+region = Rect2(90, 0, 28, 156)
+[sub_resource type="AtlasTexture" id="AtlasTexture_9"]
+atlas = ExtResource("6_tex")
+region = Rect2(101, 1030, 17, 31)
+[sub_resource type="AtlasTexture" id="AtlasTexture_10"]
+atlas = ExtResource("4_tex")
+region = Rect2(1, 501, 33, 43)
+[sub_resource type="AtlasTexture" id="AtlasTexture_11"]
+atlas = ExtResource("3_tex")
+region = Rect2(93, 329, 52, 37)
+[sub_resource type="AtlasTexture" id="AtlasTexture_12"]
+atlas = ExtResource("4_tex")
+region = Rect2(218, 501, 73, 77)
+[sub_resource type="AtlasTexture" id="AtlasTexture_13"]
+atlas = ExtResource("4_tex")
+region = Rect2(1, 1, 202, 329)
+[sub_resource type="AtlasTexture" id="AtlasTexture_14"]
+atlas = ExtResource("3_tex")
+region = Rect2(218, 246, 102, 38)
+[sub_resource type="AtlasTexture" id="AtlasTexture_15"]
+atlas = ExtResource("6_tex")
+region = Rect2(111, 507, 40, 35)
+[sub_resource type="AtlasTexture" id="AtlasTexture_16"]
+atlas = ExtResource("6_tex")
+region = Rect2(194, 1, 127, 1060)
+[sub_resource type="AtlasTexture" id="AtlasTexture_17"]
+atlas = ExtResource("4_tex")
+region = Rect2(339, 1, 73, 498)
+[sub_resource type="AtlasTexture" id="AtlasTexture_18"]
+atlas = ExtResource("5_tex")
+region = Rect2(16, 112, 17, 103)
+[sub_resource type="AtlasTexture" id="AtlasTexture_19"]
+atlas = ExtResource("2_tex")
+region = Rect2(94, 61, 24, 23)
+[sub_resource type="AtlasTexture" id="AtlasTexture_20"]
+atlas = ExtResource("2_tex")
+region = Rect2(11, 10, 11, 14)
+[sub_resource type="AtlasTexture" id="AtlasTexture_21"]
+atlas = ExtResource("6_tex")
+region = Rect2(0, 909, 153, 35)
+[sub_resource type="AtlasTexture" id="AtlasTexture_22"]
+atlas = ExtResource("6_tex")
+region = Rect2(23, 80, 79, 35)
+[sub_resource type="AtlasTexture" id="AtlasTexture_23"]
+atlas = ExtResource("1_tex")
+region = Rect2(0, 454, 43, 37)
+[sub_resource type="AtlasTexture" id="AtlasTexture_24"]
+atlas = ExtResource("6_tex")
+region = Rect2(23, 366, 58, 36)
+[sub_resource type="AtlasTexture" id="AtlasTexture_25"]
+atlas = ExtResource("6_tex")
+region = Rect2(23, 175, 54, 85)
+[sub_resource type="AtlasTexture" id="AtlasTexture_26"]
+atlas = ExtResource("4_tex")
+region = Rect2(127, 501, 89, 44)
+[sub_resource type="AtlasTexture" id="AtlasTexture_27"]
+atlas = ExtResource("9_tex")
+region = Rect2(0, 0, 25, 215)
+[sub_resource type="AtlasTexture" id="AtlasTexture_28"]
+atlas = ExtResource("5_tex")
+region = Rect2(55, 125, 14, 31)
+[sub_resource type="AtlasTexture" id="AtlasTexture_29"]
+atlas = ExtResource("2_tex")
+region = Rect2(109, 10, 31, 31)
+[sub_resource type="AtlasTexture" id="AtlasTexture_30"]
+atlas = ExtResource("10_tex")
+region = Rect2(0, 0, 67, 367)
+[sub_resource type="AtlasTexture" id="AtlasTexture_31"]
+atlas = ExtResource("11_tex")
+region = Rect2(0, 0, 202, 560)
+[sub_resource type="AtlasTexture" id="AtlasTexture_32"]
+atlas = ExtResource("1_tex")
+region = Rect2(84, 113, 88, 179)
+[sub_resource type="AtlasTexture" id="AtlasTexture_33"]
+atlas = ExtResource("1_tex")
+region = Rect2(108, 0, 69, 37)
+[sub_resource type="AtlasTexture" id="AtlasTexture_34"]
+atlas = ExtResource("6_tex")
+region = Rect2(23, 454, 55, 87)
+[sub_resource type="AtlasTexture" id="AtlasTexture_35"]
+atlas = ExtResource("4_tex")
+region = Rect2(36, 501, 89, 44)
+[sub_resource type="AtlasTexture" id="AtlasTexture_36"]
+atlas = ExtResource("3_tex")
+region = Rect2(186, 460, 107, 36)
+[sub_resource type="AtlasTexture" id="AtlasTexture_37"]
+atlas = ExtResource("1_tex")
+region = Rect2(25, 380, 145, 37)
+[sub_resource type="AtlasTexture" id="AtlasTexture_38"]
+atlas = ExtResource("5_tex")
+region = Rect2(22, 396, 50, 157)
+[sub_resource type="AtlasTexture" id="AtlasTexture_39"]
+atlas = ExtResource("4_tex")
+region = Rect2(205, 1, 103, 107)
+
+[node name="Level" type="Node2D"]
+script = ExtResource("1_script")
+
+[node name="Camera" type="Camera2D" parent="."]
+zoom = Vector2(89.66, 89.66)
+
+[node name="Player" parent="." instance=ExtResource("3_player")]
+position = Vector2(1.18, 4.681)
+
+[node name="CameraDownTrigger" type="Area2D" parent="."]
+collision_layer = 16
+collision_mask = 1
+position = Vector2(0, -8)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CameraDownTrigger"]
+shape = SubResource("RectangleShape2D_trigger")
+
+[node name="Map" type="Node2D" parent="."]
+
+[node name="walls" type="StaticBody2D" parent="Map"]
+collision_layer = 4
+position = Vector2(-2.377414, -14.906093)
+z_index = 1
+scale = Vector2(3.70915, 0.11583)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/walls"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/walls"]
+color = Color(0.896226, 0.70107, 0.080322, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="walls_1" type="StaticBody2D" parent="Map"]
+collision_layer = 4
+position = Vector2(5.630686, -32.273093)
+z_index = 1
+scale = Vector2(0.106677, 1.498157)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/walls_1"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/walls_1"]
+color = Color(0.896226, 0.70107, 0.080322, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="Ground_27" type="StaticBody2D" parent="Map"]
+collision_layer = 2
+position = Vector2(5.747986, -59.506196)
+z_index = 0
+scale = Vector2(5.300287, 1.100893)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Ground_27"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/Ground_27"]
+color = Color(1, 1, 1, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="Wall_Left" type="StaticBody2D" parent="Camera"]
+collision_layer = 4
+position = Vector2(-4.53, 0.01)
+rotation_degrees = -90
+z_index = 0
+scale = Vector2(21.032047, 1)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Camera/Wall_Left"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Camera/Wall_Left"]
+color = Color(0.811765, 0.811765, 0.811765, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="Ground_23" type="StaticBody2D" parent="Map"]
+collision_layer = 2
+position = Vector2(4.606786, -55.486195)
+z_index = 0
+scale = Vector2(5.300287, 1.100893)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Ground_23"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/Ground_23"]
+color = Color(1, 1, 1, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="walls_45" type="StaticBody2D" parent="Map"]
+collision_layer = 4
+position = Vector2(2.034986, -77.367593)
+z_index = 1
+scale = Vector2(0.106677, 5.905565)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/walls_45"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/walls_45"]
+color = Color(0.896226, 0.70107, 0.080322, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="Ground_6" type="StaticBody2D" parent="Map"]
+collision_layer = 2
+position = Vector2(3.114986, 1.213907)
+z_index = 0
+scale = Vector2(3.882516, 1)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Ground_6"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/Ground_6"]
+color = Color(1, 1, 1, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="walls_28" type="StaticBody2D" parent="Map"]
+collision_layer = 4
+position = Vector2(0.975086, -59.497393)
+z_index = 1
+scale = Vector2(0.106677, 1.059543)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/walls_28"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/walls_28"]
+color = Color(0.896226, 0.70107, 0.080322, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="Ground_20" type="StaticBody2D" parent="Map"]
+collision_layer = 2
+position = Vector2(-1.307014, -45.428296)
+z_index = 0
+scale = Vector2(1.350392, 1.100893)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Ground_20"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/Ground_20"]
+color = Color(1, 1, 1, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="Ground_50" type="StaticBody2D" parent="Map"]
+collision_layer = 2
+position = Vector2(-3.959314, -115.402003)
+z_index = 0
+scale = Vector2(1.83565, 1.10089)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Ground_50"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/Ground_50"]
+color = Color(1, 1, 1, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="walls_77" type="StaticBody2D" parent="Map"]
+collision_layer = 4
+position = Vector2(0.867086, -120.507803)
+z_index = 1
+scale = Vector2(0.10668, 1.07526)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/walls_77"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/walls_77"]
+color = Color(0.896226, 0.70107, 0.080322, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="walls_25" type="StaticBody2D" parent="Map"]
+collision_layer = 4
+position = Vector2(8.441887, -59.506093)
+z_index = 1
+scale = Vector2(0.106677, 1.07699)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/walls_25"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/walls_25"]
+color = Color(0.896226, 0.70107, 0.080322, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="walls_95" type="StaticBody2D" parent="Map"]
+collision_layer = 4
+position = Vector2(-1.7005, -125.566893)
+z_index = 1
+scale = Vector2(0.075956, 1.07526)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/walls_95"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/walls_95"]
+color = Color(0.896226, 0.70107, 0.080322, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="walls_48" type="StaticBody2D" parent="Map"]
+collision_layer = 4
+position = Vector2(2.187686, -74.385093)
+z_index = 1
+scale = Vector2(0.377292, 0.115829)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/walls_48"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/walls_48"]
+color = Color(0.896226, 0.70107, 0.080322, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="Ground_61" type="StaticBody2D" parent="Map"]
+collision_layer = 2
+position = Vector2(-1.0711, -125.569093)
+z_index = 0
+scale = Vector2(1.306986, 1.10089)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Ground_61"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/Ground_61"]
+color = Color(1, 1, 1, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="Ground_62" type="StaticBody2D" parent="Map"]
+collision_layer = 2
+position = Vector2(-3.5351, -130.910013)
+z_index = 0
+scale = Vector2(2.666465, 1.10089)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Ground_62"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/Ground_62"]
+color = Color(1, 1, 1, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="walls_13" type="StaticBody2D" parent="Map"]
+collision_layer = 4
+position = Vector2(1.025486, -48.192093)
+z_index = 1
+scale = Vector2(0.106677, 6.607262)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/walls_13"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/walls_13"]
+color = Color(0.896226, 0.70107, 0.080322, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="walls_79" type="StaticBody2D" parent="Map"]
+collision_layer = 4
+position = Vector2(-1.7005, -120.489808)
+z_index = 1
+scale = Vector2(0.075956, 1.07526)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/walls_79"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/walls_79"]
+color = Color(0.896226, 0.70107, 0.080322, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="Ground_24" type="StaticBody2D" parent="Map"]
+collision_layer = 2
+position = Vector2(1.569786, -27.978093)
+z_index = 0
+scale = Vector2(0.490135, 0.108051)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Ground_24"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/Ground_24"]
+color = Color(1, 1, 1, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="walls_62" type="StaticBody2D" parent="Map"]
+collision_layer = 4
+position = Vector2(0.867086, -115.417803)
+z_index = 1
+scale = Vector2(0.10668, 1.07526)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/walls_62"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/walls_62"]
+color = Color(0.896226, 0.70107, 0.080322, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="walls_43" type="StaticBody2D" parent="Map"]
+collision_layer = 4
+position = Vector2(0.713986, -74.385093)
+z_index = 1
+scale = Vector2(0.377292, 0.115829)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/walls_43"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/walls_43"]
+color = Color(0.896226, 0.70107, 0.080322, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="Ground_54" type="StaticBody2D" parent="Map"]
+collision_layer = 2
+position = Vector2(1.5642, -120.510003)
+z_index = 0
+scale = Vector2(1.462095, 1.10089)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Ground_54"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/Ground_54"]
+color = Color(1, 1, 1, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="Ground_17" type="StaticBody2D" parent="Map"]
+collision_layer = 2
+position = Vector2(-4.100314, -24.783093)
+z_index = 0
+scale = Vector2(2.593914, 1.531408)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Ground_17"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/Ground_17"]
+color = Color(1, 1, 1, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="walls_60" type="StaticBody2D" parent="Map"]
+collision_layer = 4
+position = Vector2(0.819986, -108.472893)
+z_index = 1
+scale = Vector2(3.11166, 0.44553)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/walls_60"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/walls_60"]
+color = Color(0.896226, 0.70107, 0.080322, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="walls_2" type="StaticBody2D" parent="Map"]
+collision_layer = 4
+position = Vector2(3.101486, -32.270295)
+z_index = 1
+scale = Vector2(0.106677, 1.495751)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/walls_2"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/walls_2"]
+color = Color(0.896226, 0.70107, 0.080322, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="walls_65" type="StaticBody2D" parent="Map"]
+collision_layer = 4
+position = Vector2(-3.070013, -110.466993)
+z_index = 1
+scale = Vector2(0.10668, 1.0589)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/walls_65"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/walls_65"]
+color = Color(0.896226, 0.70107, 0.080322, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="walls_64" type="StaticBody2D" parent="Map"]
+collision_layer = 4
+position = Vector2(-4.843214, -110.473893)
+z_index = 1
+scale = Vector2(0.10668, 1.07526)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/walls_64"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/walls_64"]
+color = Color(0.896226, 0.70107, 0.080322, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="walls_42" type="StaticBody2D" parent="Map"]
+collision_layer = 4
+position = Vector2(0.868187, -74.685493)
+z_index = 1
+scale = Vector2(0.106677, 0.666805)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/walls_42"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/walls_42"]
+color = Color(0.896226, 0.70107, 0.080322, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="Square" type="StaticBody2D" parent="Map"]
+collision_layer = 8
+position = Vector2(3.03, -7.02)
+z_index = 0
+scale = Vector2(1, 1)
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Map/Square"]
+polygon = PackedVector2Array(1.799345, 1.799085, -1.825077, -1.79656, -1.825077, -1.825077, 1.825077, -1.825077, 1.825077, 1.825077)
+[node name="Sprite2D" type="Sprite2D" parent="Map/Square"]
+texture = ExtResource("8_tex")
+centered = true
+scale = Vector2(0.014258, 0.014258)
+modulate = Color(1, 0.551887, 0.971774, 1)
+
+[node name="walls_3" type="StaticBody2D" parent="Map"]
+collision_layer = 4
+position = Vector2(2.558486, 1.686207)
+z_index = 1
+scale = Vector2(2.790863, 0.094753)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/walls_3"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/walls_3"]
+color = Color(0.896226, 0.70107, 0.080322, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="walls_50" type="StaticBody2D" parent="Map"]
+collision_layer = 4
+position = Vector2(1.768086, -92.064793)
+z_index = 1
+scale = Vector2(0.37264, 0.10252)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/walls_50"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/walls_50"]
+color = Color(0.896226, 0.70107, 0.080322, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="Ground_46" type="StaticBody2D" parent="Map"]
+collision_layer = 2
+position = Vector2(-3.047714, -100.778103)
+z_index = 0
+scale = Vector2(5.37237, 1.10089)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Ground_46"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/Ground_46"]
+color = Color(1, 1, 1, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="Ground_44" type="StaticBody2D" parent="Map"]
+collision_layer = 2
+position = Vector2(-1.867713, -96.454093)
+z_index = 0
+scale = Vector2(0.39099, 0.9744)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Ground_44"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/Ground_44"]
+color = Color(1, 1, 1, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="Ground_38" type="StaticBody2D" parent="Map"]
+collision_layer = 2
+position = Vector2(2.396086, -77.608893)
+z_index = 0
+scale = Vector2(0.74693, 1.100893)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Ground_38"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/Ground_38"]
+color = Color(1, 1, 1, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="Ground_51" type="StaticBody2D" parent="Map"]
+collision_layer = 2
+position = Vector2(1.5642, -115.419999)
+z_index = 0
+scale = Vector2(1.462095, 1.10089)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Ground_51"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/Ground_51"]
+color = Color(1, 1, 1, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="Ground_55" type="StaticBody2D" parent="Map"]
+collision_layer = 2
+position = Vector2(-1.0711, -120.492003)
+z_index = 0
+scale = Vector2(1.306986, 1.10089)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Ground_55"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/Ground_55"]
+color = Color(1, 1, 1, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="walls_49" type="StaticBody2D" parent="Map"]
+collision_layer = 4
+position = Vector2(2.761686, -77.600093)
+z_index = 1
+scale = Vector2(0.106677, 1.059543)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/walls_49"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/walls_49"]
+color = Color(0.896226, 0.70107, 0.080322, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="walls_26" type="StaticBody2D" parent="Map"]
+collision_layer = 4
+position = Vector2(5.807486, -58.994191)
+z_index = 1
+scale = Vector2(5.440244, 0.115829)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/walls_26"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/walls_26"]
+color = Color(0.896226, 0.70107, 0.080322, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="walls_93" type="StaticBody2D" parent="Map"]
+collision_layer = 4
+position = Vector2(0.867086, -125.584893)
+z_index = 1
+scale = Vector2(0.10668, 1.07526)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/walls_93"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/walls_93"]
+color = Color(0.896226, 0.70107, 0.080322, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="Ground_60" type="StaticBody2D" parent="Map"]
+collision_layer = 2
+position = Vector2(1.5642, -125.587093)
+z_index = 0
+scale = Vector2(1.462095, 1.10089)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Ground_60"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/Ground_60"]
+color = Color(1, 1, 1, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="Ground_47" type="StaticBody2D" parent="Map"]
+collision_layer = 2
+position = Vector2(-0.599314, -105.656093)
+z_index = 0
+scale = Vector2(0.31088, 5.3261)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Ground_47"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/Ground_47"]
+color = Color(1, 1, 1, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="walls_61" type="StaticBody2D" parent="Map"]
+collision_layer = 4
+position = Vector2(-1.952314, -106.466093)
+z_index = 1
+scale = Vector2(0.10668, 1.07526)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/walls_61"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/walls_61"]
+color = Color(0.896226, 0.70107, 0.080322, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="Square_2" type="StaticBody2D" parent="Map"]
+collision_layer = 8
+position = Vector2(0.227469, -26.929606)
+z_index = 0
+scale = Vector2(1, 1)
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Map/Square_2"]
+polygon = PackedVector2Array(1.077201, 1.077045, -1.092605, -1.075534, -1.092605, -1.092605, 1.092605, -1.092605, 1.092605, 1.092605)
+[node name="Sprite2D" type="Sprite2D" parent="Map/Square_2"]
+texture = ExtResource("8_tex")
+centered = true
+scale = Vector2(0.008536, 0.008536)
+modulate = Color(1, 0.551887, 0.971774, 1)
+
+[node name="walls_8" type="StaticBody2D" parent="Map"]
+collision_layer = 4
+position = Vector2(4.069686, -40.373993)
+z_index = 1
+scale = Vector2(0.106677, 1.06902)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/walls_8"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/walls_8"]
+color = Color(0.896226, 0.70107, 0.080322, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="walls_4" type="StaticBody2D" parent="Map"]
+collision_layer = 4
+position = Vector2(-2.093014, 0.114107)
+z_index = 1
+scale = Vector2(0.252993, 10.417676)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/walls_4"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/walls_4"]
+color = Color(0.896226, 0.70107, 0.080322, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="walls_68" type="StaticBody2D" parent="Map"]
+collision_layer = 4
+position = Vector2(-3.070013, -115.392907)
+z_index = 1
+scale = Vector2(0.10668, 1.0589)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/walls_68"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/walls_68"]
+color = Color(0.896226, 0.70107, 0.080322, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="walls_5" type="StaticBody2D" parent="Map"]
+collision_layer = 4
+position = Vector2(-2.821314, -24.780093)
+z_index = 1
+scale = Vector2(0.106677, 1.495751)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/walls_5"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/walls_5"]
+color = Color(0.896226, 0.70107, 0.080322, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="walls_6" type="StaticBody2D" parent="Map"]
+collision_layer = 4
+position = Vector2(1.203686, 1.215807)
+z_index = 1
+scale = Vector2(0.081353, 0.971554)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/walls_6"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/walls_6"]
+color = Color(0.896226, 0.70107, 0.080322, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="walls_40" type="StaticBody2D" parent="Map"]
+collision_layer = 4
+position = Vector2(-0.631813, -73.760293)
+z_index = 1
+scale = Vector2(0.106677, 3.317015)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/walls_40"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/walls_40"]
+color = Color(0.896226, 0.70107, 0.080322, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="walls_53" type="StaticBody2D" parent="Map"]
+collision_layer = 4
+position = Vector2(2.030686, -113.869993)
+z_index = 1
+scale = Vector2(0.106677, 35.281136)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/walls_53"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/walls_53"]
+color = Color(0.896226, 0.70107, 0.080322, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="walls_4_1" type="StaticBody2D" parent="Map"]
+collision_layer = 4
+position = Vector2(-2.301514, -37.443993)
+z_index = 1
+scale = Vector2(0.106677, 1.051522)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/walls_4_1"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/walls_4_1"]
+color = Color(0.896226, 0.70107, 0.080322, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="walls_12" type="StaticBody2D" parent="Map"]
+collision_layer = 4
+position = Vector2(-1.307114, -44.916291)
+z_index = 1
+scale = Vector2(1.370995, 0.115829)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/walls_12"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/walls_12"]
+color = Color(0.896226, 0.70107, 0.080322, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="Ground_21" type="StaticBody2D" parent="Map"]
+collision_layer = 2
+position = Vector2(-2.390014, -15.633393)
+z_index = 0
+scale = Vector2(3.71532, 1.53141)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Ground_21"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/Ground_21"]
+color = Color(1, 1, 1, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="Square_5" type="StaticBody2D" parent="Map"]
+collision_layer = 8
+position = Vector2(1.001086, -132.876093)
+z_index = 0
+scale = Vector2(1, 1)
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Map/Square_5"]
+polygon = PackedVector2Array(1.368961, 1.362224, -1.388538, -1.360313, -1.388538, -1.381905, 1.388538, -1.381905, 1.388538, 1.381905)
+[node name="Sprite2D" type="Sprite2D" parent="Map/Square_5"]
+texture = ExtResource("8_tex")
+centered = true
+scale = Vector2(0.010848, 0.010796)
+modulate = Color(1, 0.551887, 0.971774, 1)
+
+[node name="Ground_7" type="StaticBody2D" parent="Map"]
+collision_layer = 2
+position = Vector2(-3.860114, 0.453107)
+z_index = 0
+scale = Vector2(3.773149, 11.1384)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Ground_7"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/Ground_7"]
+color = Color(1, 1, 1, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="Wall_Right" type="StaticBody2D" parent="Camera"]
+collision_layer = 4
+position = Vector2(4.53, 0.05)
+rotation_degrees = -90
+z_index = 0
+scale = Vector2(21.032047, 1)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Camera/Wall_Right"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Camera/Wall_Right"]
+color = Color(0.811321, 0.811321, 0.811321, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="walls_69" type="StaticBody2D" parent="Map"]
+collision_layer = 4
+position = Vector2(-3.957313, -114.890003)
+z_index = 1
+scale = Vector2(1.84638, 0.11583)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/walls_69"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/walls_69"]
+color = Color(0.896226, 0.70107, 0.080322, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="Square_1" type="StaticBody2D" parent="Map"]
+collision_layer = 8
+position = Vector2(-2.078832, -33.22461)
+z_index = 0
+scale = Vector2(1, 1)
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Map/Square_1"]
+polygon = PackedVector2Array(2.036679, 2.036384, -2.065805, -2.033527, -2.065805, -2.065805, 2.065805, -2.065805, 2.065805, 2.065805)
+[node name="Sprite2D" type="Sprite2D" parent="Map/Square_1"]
+texture = ExtResource("8_tex")
+centered = true
+scale = Vector2(0.016139, 0.016139)
+modulate = Color(1, 0.551887, 0.971774, 1)
+
+[node name="walls_16" type="StaticBody2D" parent="Map"]
+collision_layer = 4
+position = Vector2(7.300686, -55.486093)
+z_index = 1
+scale = Vector2(0.106677, 1.07699)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/walls_16"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/walls_16"]
+color = Color(0.896226, 0.70107, 0.080322, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="Ground_22" type="StaticBody2D" parent="Map"]
+collision_layer = 2
+position = Vector2(2.546386, -48.201893)
+z_index = 0
+scale = Vector2(3.127642, 6.648184)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Ground_22"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/Ground_22"]
+color = Color(1, 1, 1, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="walls_9" type="StaticBody2D" parent="Map"]
+collision_layer = 4
+position = Vector2(1.411186, -39.866093)
+z_index = 1
+scale = Vector2(5.392369, 0.115829)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/walls_9"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/walls_9"]
+color = Color(0.896226, 0.70107, 0.080322, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="Ground_18" type="StaticBody2D" parent="Map"]
+collision_layer = 2
+position = Vector2(-1.669214, -37.458096)
+z_index = 0
+scale = Vector2(1.350392, 1.100893)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Ground_18"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/Ground_18"]
+color = Color(1, 1, 1, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="walls_50_1" type="StaticBody2D" parent="Map"]
+collision_layer = 4
+position = Vector2(2.393286, -77.096893)
+z_index = 1
+scale = Vector2(0.750473, 0.115829)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/walls_50_1"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/walls_50_1"]
+color = Color(0.896226, 0.70107, 0.080322, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="walls_57" type="StaticBody2D" parent="Map"]
+collision_layer = 4
+position = Vector2(-0.581314, -103.023093)
+z_index = 1
+scale = Vector2(0.3943, 0.10252)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/walls_57"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/walls_57"]
+color = Color(0.896226, 0.70107, 0.080322, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="Square_7" type="StaticBody2D" parent="Map"]
+collision_layer = 8
+position = Vector2(-3.989914, -116.912793)
+z_index = 0
+scale = Vector2(1, 1)
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Map/Square_7"]
+polygon = PackedVector2Array(0.948553, 0.943885, -0.962118, -0.942561, -0.962118, -0.957522, 0.962118, -0.957522, 0.962118, 0.957522)
+[node name="Sprite2D" type="Sprite2D" parent="Map/Square_7"]
+texture = ExtResource("8_tex")
+centered = true
+scale = Vector2(0.007517, 0.007481)
+modulate = Color(1, 0.551887, 0.971774, 1)
+
+[node name="walls_7" type="StaticBody2D" parent="Map"]
+collision_layer = 4
+position = Vector2(1.710686, -18.941016)
+z_index = 1
+scale = Vector2(0.21871, 17.989208)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/walls_7"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/walls_7"]
+color = Color(0.896226, 0.70107, 0.080322, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="walls_55" type="StaticBody2D" parent="Map"]
+collision_layer = 4
+position = Vector2(-0.732014, -105.640588)
+z_index = 1
+scale = Vector2(0.10668, 5.22769)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/walls_55"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/walls_55"]
+color = Color(0.896226, 0.70107, 0.080322, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="walls_2_1" type="StaticBody2D" parent="Map"]
+collision_layer = 4
+position = Vector2(2.220686, -36.440693)
+z_index = 1
+scale = Vector2(0.106677, 1.058789)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/walls_2_1"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/walls_2_1"]
+color = Color(0.896226, 0.70107, 0.080322, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="walls_75" type="StaticBody2D" parent="Map"]
+collision_layer = 4
+position = Vector2(-3.070013, -120.482913)
+z_index = 1
+scale = Vector2(0.10668, 1.0589)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/walls_75"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/walls_75"]
+color = Color(0.896226, 0.70107, 0.080322, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="walls_39" type="StaticBody2D" parent="Map"]
+collision_layer = 4
+position = Vector2(-0.933813, -73.763293)
+z_index = 1
+scale = Vector2(0.106677, 3.430648)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/walls_39"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/walls_39"]
+color = Color(0.896226, 0.70107, 0.080322, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="walls_15" type="StaticBody2D" parent="Map"]
+collision_layer = 4
+position = Vector2(2.532086, -44.916291)
+z_index = 1
+scale = Vector2(3.119698, 0.115829)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/walls_15"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/walls_15"]
+color = Color(0.896226, 0.70107, 0.080322, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="walls_45_1" type="StaticBody2D" parent="Map"]
+collision_layer = 4
+position = Vector2(-2.029313, -92.502297)
+z_index = 1
+scale = Vector2(0.10668, 0.924098)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/walls_45_1"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/walls_45_1"]
+color = Color(0.896226, 0.70107, 0.080322, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="walls_6_1" type="StaticBody2D" parent="Map"]
+collision_layer = 4
+position = Vector2(-1.669314, -36.946093)
+z_index = 1
+scale = Vector2(1.370995, 0.115829)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/walls_6_1"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/walls_6_1"]
+color = Color(0.896226, 0.70107, 0.080322, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="walls_61_1" type="StaticBody2D" parent="Map"]
+collision_layer = 4
+position = Vector2(2.030686, -135.506093)
+z_index = 1
+scale = Vector2(0.10668, 0.920005)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/walls_61_1"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/walls_61_1"]
+color = Color(0.896226, 0.70107, 0.080322, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="walls_51" type="StaticBody2D" parent="Map"]
+collision_layer = 4
+position = Vector2(-2.029313, -96.436403)
+z_index = 1
+scale = Vector2(0.10668, 0.920005)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/walls_51"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/walls_51"]
+color = Color(0.896226, 0.70107, 0.080322, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="walls_53_1" type="StaticBody2D" parent="Map"]
+collision_layer = 4
+position = Vector2(-1.880313, -96.000893)
+z_index = 1
+scale = Vector2(0.37264, 0.10252)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/walls_53_1"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/walls_53_1"]
+color = Color(0.896226, 0.70107, 0.080322, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="Square_8" type="StaticBody2D" parent="Map"]
+collision_layer = 8
+position = Vector2(-4.030314, -126.517793)
+z_index = 0
+scale = Vector2(1, 1)
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Map/Square_8"]
+polygon = PackedVector2Array(0.922323, 1.50353, -0.935513, -1.50142, -0.935513, -1.525252, 0.935513, -1.525252, 0.935513, 1.525252)
+[node name="Sprite2D" type="Sprite2D" parent="Map/Square_8"]
+texture = ExtResource("8_tex")
+centered = true
+scale = Vector2(0.007309, 0.011916)
+modulate = Color(1, 0.551887, 0.971774, 1)
+
+[node name="Ground_16" type="StaticBody2D" parent="Map"]
+collision_layer = 2
+position = Vector2(1.587786, -36.449893)
+z_index = 0
+scale = Vector2(1.350392, 1.100893)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Ground_16"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/Ground_16"]
+color = Color(1, 1, 1, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="walls_76" type="StaticBody2D" parent="Map"]
+collision_layer = 4
+position = Vector2(-3.957313, -119.980003)
+z_index = 1
+scale = Vector2(1.84638, 0.11583)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/walls_76"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/walls_76"]
+color = Color(0.896226, 0.70107, 0.080322, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="walls_63" type="StaticBody2D" parent="Map"]
+collision_layer = 4
+position = Vector2(-1.2294, -105.956293)
+z_index = 1
+scale = Vector2(1.520309, 0.11583)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/walls_63"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/walls_63"]
+color = Color(0.896226, 0.70107, 0.080322, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="walls_46" type="StaticBody2D" parent="Map"]
+collision_layer = 4
+position = Vector2(-1.697314, -92.505703)
+z_index = 1
+scale = Vector2(0.10668, 0.928795)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/walls_46"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/walls_46"]
+color = Color(0.896226, 0.70107, 0.080322, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="Ground_49" type="StaticBody2D" parent="Map"]
+collision_layer = 2
+position = Vector2(-3.959314, -110.476093)
+z_index = 0
+scale = Vector2(1.83565, 1.10089)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Ground_49"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/Ground_49"]
+color = Color(1, 1, 1, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="walls_14" type="StaticBody2D" parent="Map"]
+collision_layer = 4
+position = Vector2(1.999486, -55.475693)
+z_index = 1
+scale = Vector2(0.106677, 1.058594)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/walls_14"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/walls_14"]
+color = Color(0.896226, 0.70107, 0.080322, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="walls_99" type="StaticBody2D" parent="Map"]
+collision_layer = 4
+position = Vector2(-2.2434, -130.900913)
+z_index = 1
+scale = Vector2(0.154963, 1.0589)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/walls_99"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/walls_99"]
+color = Color(0.896226, 0.70107, 0.080322, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="walls_10" type="StaticBody2D" parent="Map"]
+collision_layer = 4
+position = Vector2(-0.803414, -24.939293)
+z_index = 1
+scale = Vector2(0.106677, 1.794059)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/walls_10"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/walls_10"]
+color = Color(0.896226, 0.70107, 0.080322, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="walls_11" type="StaticBody2D" parent="Map"]
+collision_layer = 4
+position = Vector2(-0.569314, -19.847893)
+z_index = 1
+scale = Vector2(0.10668, 1.48752)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/walls_11"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/walls_11"]
+color = Color(0.896226, 0.70107, 0.080322, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="Ground_52" type="StaticBody2D" parent="Map"]
+collision_layer = 2
+position = Vector2(-1.0711, -115.402003)
+z_index = 0
+scale = Vector2(1.306986, 1.10089)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Ground_52"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/Ground_52"]
+color = Color(1, 1, 1, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="walls_74" type="StaticBody2D" parent="Map"]
+collision_layer = 4
+position = Vector2(-4.843214, -120.489808)
+z_index = 1
+scale = Vector2(0.10668, 1.07526)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/walls_74"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/walls_74"]
+color = Color(0.896226, 0.70107, 0.080322, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="walls_97" type="StaticBody2D" parent="Map"]
+collision_layer = 4
+position = Vector2(-1.0696, -125.057093)
+z_index = 1
+scale = Vector2(1.314626, 0.11583)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/walls_97"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/walls_97"]
+color = Color(0.896226, 0.70107, 0.080322, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="walls_17" type="StaticBody2D" parent="Map"]
+collision_layer = 4
+position = Vector2(1.764686, -9.208393)
+z_index = 1
+scale = Vector2(0.106677, 1.498157)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/walls_17"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/walls_17"]
+color = Color(0.896226, 0.70107, 0.080322, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="walls_49_1" type="StaticBody2D" parent="Map"]
+collision_layer = 4
+position = Vector2(1.951086, -92.505703)
+z_index = 1
+scale = Vector2(0.10668, 0.928795)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/walls_49_1"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/walls_49_1"]
+color = Color(0.896226, 0.70107, 0.080322, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="walls_10_1" type="StaticBody2D" parent="Map"]
+collision_layer = 4
+position = Vector2(-1.939314, -45.422593)
+z_index = 1
+scale = Vector2(0.106677, 1.068164)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/walls_10_1"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/walls_10_1"]
+color = Color(0.896226, 0.70107, 0.080322, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="walls_81" type="StaticBody2D" parent="Map"]
+collision_layer = 4
+position = Vector2(-1.0696, -119.980003)
+z_index = 1
+scale = Vector2(1.314626, 0.11583)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/walls_81"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/walls_81"]
+color = Color(0.896226, 0.70107, 0.080322, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="Square_3" type="StaticBody2D" parent="Map"]
+collision_layer = 8
+position = Vector2(0.378069, -64.256409)
+z_index = 0
+scale = Vector2(1, 1)
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Map/Square_3"]
+polygon = PackedVector2Array(0.515391, 0.515317, -0.522762, -0.514594, -0.522762, -0.522762, 0.522762, -0.522762, 0.522762, 0.522762)
+[node name="Sprite2D" type="Sprite2D" parent="Map/Square_3"]
+texture = ExtResource("8_tex")
+centered = true
+scale = Vector2(0.004084, 0.004084)
+modulate = Color(1, 0.551887, 0.971774, 1)
+
+[node name="walls_58" type="StaticBody2D" parent="Map"]
+collision_layer = 4
+position = Vector2(-0.390014, -100.768993)
+z_index = 1
+scale = Vector2(0.10668, 1.0589)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/walls_58"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/walls_58"]
+color = Color(0.896226, 0.70107, 0.080322, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="walls_100" type="StaticBody2D" parent="Map"]
+collision_layer = 4
+position = Vector2(-3.5322, -130.398023)
+z_index = 1
+scale = Vector2(2.682052, 0.11583)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/walls_100"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/walls_100"]
+color = Color(0.896226, 0.70107, 0.080322, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="walls_78" type="StaticBody2D" parent="Map"]
+collision_layer = 4
+position = Vector2(1.59, -119.998003)
+z_index = 1
+scale = Vector2(1.520309, 0.11583)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/walls_78"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/walls_78"]
+color = Color(0.896226, 0.70107, 0.080322, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="walls_71" type="StaticBody2D" parent="Map"]
+collision_layer = 4
+position = Vector2(-1.7005, -115.399803)
+z_index = 1
+scale = Vector2(0.075956, 1.07526)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/walls_71"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/walls_71"]
+color = Color(0.896226, 0.70107, 0.080322, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="walls_3_1" type="StaticBody2D" parent="Map"]
+collision_layer = 4
+position = Vector2(1.587686, -35.93789)
+z_index = 1
+scale = Vector2(1.370995, 0.115829)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/walls_3_1"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/walls_3_1"]
+color = Color(0.896226, 0.70107, 0.080322, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="walls_17_1" type="StaticBody2D" parent="Map"]
+collision_layer = 4
+position = Vector2(4.666286, -54.974191)
+z_index = 1
+scale = Vector2(5.440244, 0.115829)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/walls_17_1"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/walls_17_1"]
+color = Color(0.896226, 0.70107, 0.080322, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="walls_27" type="StaticBody2D" parent="Map"]
+collision_layer = 4
+position = Vector2(-0.678714, -59.495293)
+z_index = 1
+scale = Vector2(0.106677, 1.057841)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/walls_27"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/walls_27"]
+color = Color(0.896226, 0.70107, 0.080322, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="walls_7_1" type="StaticBody2D" parent="Map"]
+collision_layer = 4
+position = Vector2(-1.231514, -40.363793)
+z_index = 1
+scale = Vector2(0.106677, 1.050974)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/walls_7_1"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/walls_7_1"]
+color = Color(0.896226, 0.70107, 0.080322, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="Ground_29" type="StaticBody2D" parent="Map"]
+collision_layer = 2
+position = Vector2(0.155486, -61.858893)
+z_index = 0
+scale = Vector2(0.539061, 3.712102)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Ground_29"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/Ground_29"]
+color = Color(1, 1, 1, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="walls_54" type="StaticBody2D" parent="Map"]
+collision_layer = 4
+position = Vector2(2.332686, -113.839793)
+z_index = 1
+scale = Vector2(0.106677, 35.307938)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/walls_54"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/walls_54"]
+color = Color(0.896226, 0.70107, 0.080322, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="walls_57_1" type="StaticBody2D" parent="Map"]
+collision_layer = 4
+position = Vector2(-5.691215, -100.775893)
+z_index = 1
+scale = Vector2(0.10668, 1.07526)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/walls_57_1"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/walls_57_1"]
+color = Color(0.896226, 0.70107, 0.080322, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="walls_63_1" type="StaticBody2D" parent="Map"]
+collision_layer = 4
+position = Vector2(2.179686, -135.070583)
+z_index = 1
+scale = Vector2(0.37264, 0.10252)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/walls_63_1"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/walls_63_1"]
+color = Color(0.896226, 0.70107, 0.080322, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="Ground_30" type="StaticBody2D" parent="Map"]
+collision_layer = 2
+position = Vector2(-2.390014, -19.853394)
+z_index = 0
+scale = Vector2(3.71532, 1.53141)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Ground_30"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/Ground_30"]
+color = Color(1, 1, 1, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="Square_4" type="StaticBody2D" parent="Map"]
+collision_layer = 8
+position = Vector2(0.720686, -75.207393)
+z_index = 0
+scale = Vector2(1, 1)
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Map/Square_4"]
+polygon = PackedVector2Array(0.205056, 0.205026, -0.207988, -0.204738, -0.207988, -0.207988, 0.207988, -0.207988, 0.207988, 0.207988)
+[node name="Sprite2D" type="Sprite2D" parent="Map/Square_4"]
+texture = ExtResource("8_tex")
+centered = true
+scale = Vector2(0.001625, 0.001625)
+modulate = Color(1, 0.551887, 0.971774, 1)
+
+[node name="Ground_40" type="StaticBody2D" parent="Map"]
+collision_layer = 2
+position = Vector2(2.163386, -113.750393)
+z_index = 0
+scale = Vector2(0.310876, 35.49095)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Ground_40"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/Ground_40"]
+color = Color(1, 1, 1, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="walls_18" type="StaticBody2D" parent="Map"]
+collision_layer = 4
+position = Vector2(2.640286, -5.146494)
+z_index = 1
+scale = Vector2(2.856169, 0.110198)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/walls_18"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/walls_18"]
+color = Color(0.896226, 0.70107, 0.080322, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="Square_9" type="StaticBody2D" parent="Map"]
+collision_layer = 8
+position = Vector2(1.567686, -121.806093)
+z_index = 0
+scale = Vector2(1, 1)
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Map/Square_9"]
+polygon = PackedVector2Array(0.734089, 0.733983, -0.744587, -0.732953, -0.744587, -0.744587, 0.744587, -0.744587, 0.744587, 0.744587)
+[node name="Sprite2D" type="Sprite2D" parent="Map/Square_9"]
+texture = ExtResource("8_tex")
+centered = true
+scale = Vector2(0.005817, 0.005817)
+modulate = Color(1, 0.551887, 0.971774, 1)
+
+[node name="walls_52" type="StaticBody2D" parent="Map"]
+collision_layer = 4
+position = Vector2(-1.697314, -96.438798)
+z_index = 1
+scale = Vector2(0.10668, 0.922703)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/walls_52"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/walls_52"]
+color = Color(0.896226, 0.70107, 0.080322, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="walls_41" type="StaticBody2D" parent="Map"]
+collision_layer = 4
+position = Vector2(0.566187, -74.679193)
+z_index = 1
+scale = Vector2(0.106677, 0.66242)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/walls_41"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/walls_41"]
+color = Color(0.896226, 0.70107, 0.080322, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="walls_1_1" type="StaticBody2D" parent="Map"]
+collision_layer = 4
+position = Vector2(0.955486, -36.438593)
+z_index = 1
+scale = Vector2(0.106677, 1.057089)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/walls_1_1"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/walls_1_1"]
+color = Color(0.896226, 0.70107, 0.080322, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="walls_54_1" type="StaticBody2D" parent="Map"]
+collision_layer = 4
+position = Vector2(1.619086, -96.436997)
+z_index = 1
+scale = Vector2(0.10668, 0.921315)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/walls_54_1"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/walls_54_1"]
+color = Color(0.896226, 0.70107, 0.080322, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="Ground_42" type="StaticBody2D" parent="Map"]
+collision_layer = 2
+position = Vector2(-1.867713, -92.517993)
+z_index = 0
+scale = Vector2(0.39099, 0.9744)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Ground_42"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/Ground_42"]
+color = Color(1, 1, 1, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="Ground_34" type="StaticBody2D" parent="Map"]
+collision_layer = 2
+position = Vector2(-0.801113, -73.772088)
+z_index = 0
+scale = Vector2(0.310876, 3.374672)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Ground_34"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/Ground_34"]
+color = Color(1, 1, 1, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="walls_19" type="StaticBody2D" parent="Map"]
+collision_layer = 4
+position = Vector2(-4.095614, -24.055795)
+z_index = 1
+scale = Vector2(2.624208, 0.115829)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/walls_19"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/walls_19"]
+color = Color(0.896226, 0.70107, 0.080322, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="Ground_11" type="StaticBody2D" parent="Map"]
+collision_layer = 2
+position = Vector2(-0.764514, -9.205593)
+z_index = 1
+scale = Vector2(0.106677, 1.495751)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Ground_11"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/Ground_11"]
+color = Color(0.896226, 0.70107, 0.080322, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="walls_20" type="StaticBody2D" parent="Map"]
+collision_layer = 4
+position = Vector2(4.360286, -31.545995)
+z_index = 1
+scale = Vector2(2.624208, 0.115829)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/walls_20"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/walls_20"]
+color = Color(0.896226, 0.70107, 0.080322, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="Ground_48" type="StaticBody2D" parent="Map"]
+collision_layer = 2
+position = Vector2(-1.2552, -106.468293)
+z_index = 0
+scale = Vector2(1.462095, 1.10089)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Ground_48"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/Ground_48"]
+color = Color(1, 1, 1, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="walls_48_1" type="StaticBody2D" parent="Map"]
+collision_layer = 4
+position = Vector2(1.619086, -92.504899)
+z_index = 1
+scale = Vector2(0.10668, 0.92938)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/walls_48_1"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/walls_48_1"]
+color = Color(0.896226, 0.70107, 0.080322, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="Ground_43" type="StaticBody2D" parent="Map"]
+collision_layer = 2
+position = Vector2(1.780686, -92.517993)
+z_index = 0
+scale = Vector2(0.39099, 0.9744)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Ground_43"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/Ground_43"]
+color = Color(1, 1, 1, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="walls_5_1" type="StaticBody2D" parent="Map"]
+collision_layer = 4
+position = Vector2(-1.036314, -37.446093)
+z_index = 1
+scale = Vector2(0.106677, 1.053214)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/walls_5_1"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/walls_5_1"]
+color = Color(0.896226, 0.70107, 0.080322, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="walls_21" type="StaticBody2D" parent="Map"]
+collision_layer = 4
+position = Vector2(-2.077114, -31.103993)
+z_index = 1
+scale = Vector2(4.118613, 0.124733)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/walls_21"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/walls_21"]
+color = Color(0.896226, 0.70107, 0.080322, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="walls_22" type="StaticBody2D" parent="Map"]
+collision_layer = 4
+position = Vector2(0.455386, -24.065795)
+z_index = 1
+scale = Vector2(2.624208, 0.115829)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/walls_22"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/walls_22"]
+color = Color(0.896226, 0.70107, 0.080322, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="walls_62_1" type="StaticBody2D" parent="Map"]
+collision_layer = 4
+position = Vector2(2.362686, -135.508493)
+z_index = 1
+scale = Vector2(0.10668, 0.922703)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/walls_62_1"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/walls_62_1"]
+color = Color(0.896226, 0.70107, 0.080322, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="walls_23" type="StaticBody2D" parent="Map"]
+collision_layer = 4
+position = Vector2(-0.569314, -15.620693)
+z_index = 1
+scale = Vector2(0.10668, 1.473091)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/walls_23"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/walls_23"]
+color = Color(0.896226, 0.70107, 0.080322, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="Ground_19" type="StaticBody2D" parent="Map"]
+collision_layer = 2
+position = Vector2(1.375786, -40.378098)
+z_index = 0
+scale = Vector2(5.300287, 1.100893)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Ground_19"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/Ground_19"]
+color = Color(1, 1, 1, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="walls_31" type="StaticBody2D" parent="Map"]
+collision_layer = 4
+position = Vector2(0.417086, -61.858593)
+z_index = 1
+scale = Vector2(0.106677, 3.631503)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/walls_31"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/walls_31"]
+color = Color(0.896226, 0.70107, 0.080322, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="Ground_45" type="StaticBody2D" parent="Map"]
+collision_layer = 2
+position = Vector2(1.780686, -96.454093)
+z_index = 0
+scale = Vector2(0.39099, 0.9744)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Ground_45"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/Ground_45"]
+color = Color(1, 1, 1, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="walls_11_1" type="StaticBody2D" parent="Map"]
+collision_layer = 4
+position = Vector2(-0.674114, -45.424593)
+z_index = 1
+scale = Vector2(0.106677, 1.069882)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/walls_11_1"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/walls_11_1"]
+color = Color(0.896226, 0.70107, 0.080322, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="walls_73" type="StaticBody2D" parent="Map"]
+collision_layer = 4
+position = Vector2(-1.0696, -114.890003)
+z_index = 1
+scale = Vector2(1.314626, 0.11583)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/walls_73"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/walls_73"]
+color = Color(0.896226, 0.70107, 0.080322, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="walls_24" type="StaticBody2D" parent="Map"]
+collision_layer = 4
+position = Vector2(-2.377414, -19.126093)
+z_index = 1
+scale = Vector2(3.70915, 0.11583)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/walls_24"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/walls_24"]
+color = Color(0.896226, 0.70107, 0.080322, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="walls_80" type="StaticBody2D" parent="Map"]
+collision_layer = 4
+position = Vector2(-0.438, -120.482913)
+z_index = 1
+scale = Vector2(0.075956, 1.0589)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/walls_80"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/walls_80"]
+color = Color(0.896226, 0.70107, 0.080322, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="walls_70" type="StaticBody2D" parent="Map"]
+collision_layer = 4
+position = Vector2(1.59, -114.907998)
+z_index = 1
+scale = Vector2(1.520309, 0.11583)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/walls_70"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/walls_70"]
+color = Color(0.896226, 0.70107, 0.080322, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="walls_30" type="StaticBody2D" parent="Map"]
+collision_layer = 4
+position = Vector2(-0.091314, -61.886493)
+z_index = 1
+scale = Vector2(0.106677, 3.695446)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/walls_30"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/walls_30"]
+color = Color(0.896226, 0.70107, 0.080322, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="walls_47" type="StaticBody2D" parent="Map"]
+collision_layer = 4
+position = Vector2(-1.880313, -92.064793)
+z_index = 1
+scale = Vector2(0.37264, 0.10252)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/walls_47"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/walls_47"]
+color = Color(0.896226, 0.70107, 0.080322, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="walls_56" type="StaticBody2D" parent="Map"]
+collision_layer = 4
+position = Vector2(1.9758, -96.000893)
+z_index = 1
+scale = Vector2(0.788277, 0.10252)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/walls_56"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/walls_56"]
+color = Color(0.896226, 0.70107, 0.080322, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="Ground_37" type="StaticBody2D" parent="Map"]
+collision_layer = 2
+position = Vector2(2.167686, -77.361893)
+z_index = 0
+scale = Vector2(0.310876, 5.969795)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Ground_37"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/Ground_37"]
+color = Color(1, 1, 1, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="walls_56_1" type="StaticBody2D" parent="Map"]
+collision_layer = 4
+position = Vector2(-0.430014, -105.651283)
+z_index = 1
+scale = Vector2(0.10668, 5.26232)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/walls_56_1"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/walls_56_1"]
+color = Color(0.896226, 0.70107, 0.080322, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="walls_96" type="StaticBody2D" parent="Map"]
+collision_layer = 4
+position = Vector2(-0.438, -125.559998)
+z_index = 1
+scale = Vector2(0.075956, 1.0589)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/walls_96"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/walls_96"]
+color = Color(0.896226, 0.70107, 0.080322, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="Ground_53" type="StaticBody2D" parent="Map"]
+collision_layer = 2
+position = Vector2(-3.959314, -120.492003)
+z_index = 0
+scale = Vector2(1.83565, 1.10089)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Ground_53"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/Ground_53"]
+color = Color(1, 1, 1, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="Ground_28" type="StaticBody2D" parent="Map"]
+collision_layer = 2
+position = Vector2(0.130686, -59.506196)
+z_index = 0
+scale = Vector2(1.704541, 1.100893)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Ground_28"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/Ground_28"]
+color = Color(1, 1, 1, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="walls_94" type="StaticBody2D" parent="Map"]
+collision_layer = 4
+position = Vector2(1.59, -125.075093)
+z_index = 1
+scale = Vector2(1.520309, 0.11583)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/walls_94"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/walls_94"]
+color = Color(0.896226, 0.70107, 0.080322, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="walls_98" type="StaticBody2D" parent="Map"]
+collision_layer = 4
+position = Vector2(-4.8191, -130.907813)
+z_index = 1
+scale = Vector2(0.154963, 1.07526)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/walls_98"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/walls_98"]
+color = Color(0.896226, 0.70107, 0.080322, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="Ground_35" type="StaticBody2D" parent="Map"]
+collision_layer = 2
+position = Vector2(0.698887, -74.681893)
+z_index = 0
+scale = Vector2(0.310876, 0.639816)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Ground_35"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/Ground_35"]
+color = Color(1, 1, 1, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="walls_24_1" type="StaticBody2D" parent="Map"]
+collision_layer = 4
+position = Vector2(3.140686, -59.497493)
+z_index = 1
+scale = Vector2(0.106677, 1.062142)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/walls_24_1"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/walls_24_1"]
+color = Color(0.896226, 0.70107, 0.080322, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="walls_66" type="StaticBody2D" parent="Map"]
+collision_layer = 4
+position = Vector2(-3.957313, -109.964093)
+z_index = 1
+scale = Vector2(1.84638, 0.11583)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/walls_66"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/walls_66"]
+color = Color(0.896226, 0.70107, 0.080322, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="Ground_8" type="StaticBody2D" parent="Map"]
+collision_layer = 2
+position = Vector2(0.489586, -9.208593)
+z_index = 0
+scale = Vector2(2.593914, 1.531408)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Ground_8"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/Ground_8"]
+color = Color(1, 1, 1, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="Ground_48_1" type="StaticBody2D" parent="Map"]
+collision_layer = 2
+position = Vector2(2.192286, -135.523783)
+z_index = 0
+scale = Vector2(0.39099, 0.9744)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Ground_48_1"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/Ground_48_1"]
+color = Color(1, 1, 1, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="walls_72" type="StaticBody2D" parent="Map"]
+collision_layer = 4
+position = Vector2(-0.438, -115.392907)
+z_index = 1
+scale = Vector2(0.075956, 1.0589)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/walls_72"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/walls_72"]
+color = Color(0.896226, 0.70107, 0.080322, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="walls_67" type="StaticBody2D" parent="Map"]
+collision_layer = 4
+position = Vector2(-4.843214, -115.399803)
+z_index = 1
+scale = Vector2(0.10668, 1.07526)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/walls_67"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/walls_67"]
+color = Color(0.896226, 0.70107, 0.080322, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="walls_29" type="StaticBody2D" parent="Map"]
+collision_layer = 4
+position = Vector2(0.494286, -8.481293)
+z_index = 1
+scale = Vector2(2.624208, 0.115829)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/walls_29"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/walls_29"]
+color = Color(0.896226, 0.70107, 0.080322, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="walls_59" type="StaticBody2D" parent="Map"]
+collision_layer = 4
+position = Vector2(-3.049314, -100.266093)
+z_index = 1
+scale = Vector2(5.39019, 0.11583)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/walls_59"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/walls_59"]
+color = Color(0.896226, 0.70107, 0.080322, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="Square_3_1" type="StaticBody2D" parent="Map"]
+collision_layer = 8
+position = Vector2(-0.779314, -75.686093)
+z_index = 0
+scale = Vector2(1, 1)
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Map/Square_3_1"]
+polygon = PackedVector2Array(0.205056, 0.205026, -0.207988, -0.204738, -0.207988, -0.207988, 0.207988, -0.207988, 0.207988, 0.207988)
+[node name="Sprite2D" type="Sprite2D" parent="Map/Square_3_1"]
+texture = ExtResource("8_tex")
+centered = true
+scale = Vector2(0.001625, 0.001625)
+modulate = Color(1, 0.551887, 0.971774, 1)
+
+[node name="walls_46_1" type="StaticBody2D" parent="Map"]
+collision_layer = 4
+position = Vector2(2.336986, -77.356393)
+z_index = 1
+scale = Vector2(0.106677, 5.898313)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/walls_46_1"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/walls_46_1"]
+color = Color(0.896226, 0.70107, 0.080322, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="walls_29_1" type="StaticBody2D" parent="Map"]
+collision_layer = 4
+position = Vector2(0.124186, -58.994191)
+z_index = 1
+scale = Vector2(1.712626, 0.115829)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/walls_29_1"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/walls_29_1"]
+color = Color(0.896226, 0.70107, 0.080322, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="Ground_15" type="StaticBody2D" parent="Map"]
+collision_layer = 2
+position = Vector2(4.355587, -32.273293)
+z_index = 0
+scale = Vector2(2.593914, 1.531408)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Ground_15"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/Ground_15"]
+color = Color(1, 1, 1, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="Square_6" type="StaticBody2D" parent="Map"]
+collision_layer = 8
+position = Vector2(0.674086, -110.092893)
+z_index = 0
+scale = Vector2(1, 1)
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Map/Square_6"]
+polygon = PackedVector2Array(1.386906, 1.386706, -1.40674, -1.38476, -1.40674, -1.40674, 1.40674, -1.40674, 1.40674, 1.40674)
+[node name="Sprite2D" type="Sprite2D" parent="Map/Square_6"]
+texture = ExtResource("8_tex")
+centered = true
+scale = Vector2(0.01099, 0.01099)
+modulate = Color(1, 0.551887, 0.971774, 1)
+
+[node name="Ground" type="StaticBody2D" parent="Map"]
+collision_layer = 2
+position = Vector2(0.014786, 10.316307)
+z_index = 0
+scale = Vector2(10.342083, 9.992587)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Ground"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/Ground"]
+color = Color(0.219608, 0.015686, 0.188235, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="walls_103" type="StaticBody2D" parent="Map"]
+collision_layer = 4
+position = Vector2(-0.260639, -135.154008)
+z_index = 1
+scale = Vector2(1.005845, 0.105215)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/walls_103"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/walls_103"]
+color = Color(0.896226, 0.70107, 0.080322, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="walls_101" type="StaticBody2D" parent="Map"]
+collision_layer = 4
+position = Vector2(-0.757211, -135.617084)
+z_index = 1
+scale = Vector2(0.085796, 0.976719)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/walls_101"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/walls_101"]
+color = Color(0.896226, 0.70107, 0.080322, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="walls_35" type="StaticBody2D" parent="Map"]
+collision_layer = 4
+position = Vector2(-1.01701, -67.897122)
+z_index = 1
+scale = Vector2(1.005845, 0.105214)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/walls_35"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/walls_35"]
+color = Color(0.896226, 0.70107, 0.080322, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="walls_33" type="StaticBody2D" parent="Map"]
+collision_layer = 4
+position = Vector2(-0.533639, -68.353939)
+z_index = 1
+scale = Vector2(0.058114, 0.961852)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/walls_33"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/walls_33"]
+color = Color(0.896226, 0.70107, 0.080322, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="walls_32" type="StaticBody2D" parent="Map"]
+collision_layer = 4
+position = Vector2(-1.499619, -68.360204)
+z_index = 1
+scale = Vector2(0.058114, 0.976716)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/walls_32"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/walls_32"]
+color = Color(0.896226, 0.70107, 0.080322, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="Destroyable_Platform" type="StaticBody2D" parent="Map"]
+collision_layer = 2
+position = Vector2(-1.0181, -68.3622)
+z_index = 0
+scale = Vector2(1.83565, 1.100893)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Destroyable_Platform"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/Destroyable_Platform"]
+color = Color(1, 0.935452, 0.730189, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="Moveing_Platform" type="StaticBody2D" parent="Map"]
+collision_layer = 2
+position = Vector2(-0.261786, -135.61908)
+z_index = 0
+scale = Vector2(1, 1)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Moveing_Platform"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/Moveing_Platform"]
+color = Color(1, 1, 1, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="walls_102" type="StaticBody2D" parent="Map"]
+collision_layer = 4
+position = Vector2(0.23423, -135.610833)
+z_index = 1
+scale = Vector2(0.081291, 0.961858)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/walls_102"]
+shape = SubResource("RectangleShape2D_3")
+[node name="Polygon2D" type="Polygon2D" parent="Map/walls_102"]
+color = Color(0.896226, 0.70107, 0.080322, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="tree_platforms_5" type="Sprite2D" parent="Map"]
+position = Vector2(-1.346118, -45.405113)
+texture = SubResource("AtlasTexture_1")
+centered = true
+scale = Vector2(0.04, 0.04)
+modulate = Color(1, 1, 1, 1)
+z_index = 5
+
+[node name="fire_spritesheet_8" type="Sprite2D" parent="Map"]
+position = Vector2(2.0308, 5.2228)
+texture = SubResource("AtlasTexture_2")
+centered = true
+scale = Vector2(0.04, 0.04)
+modulate = Color(1, 1, 1, 1)
+z_index = 6
+
+[node name="destroyable_1_1" type="Sprite2D" parent="Map"]
+position = Vector2(0.11244, -72.575867)
+texture = SubResource("AtlasTexture_4")
+centered = true
+scale = Vector2(0.04, 0.04)
+modulate = Color(1, 1, 1, 1)
+z_index = 5
+
+[node name="hell_platforms_spritesheet_8" type="Sprite2D" parent="Map"]
+position = Vector2(2.594949, 1.216888)
+texture = SubResource("AtlasTexture_5")
+centered = true
+scale = Vector2(0.04, 0.04)
+modulate = Color(1, 1, 1, 1)
+z_index = 5
+
+[node name="destroyable_0_4" type="Sprite2D" parent="Map"]
+position = Vector2(1.76, -92.519997)
+texture = SubResource("AtlasTexture_6")
+centered = true
+scale = Vector2(0.04, 0.04)
+modulate = Color(1, 1, 1, 1)
+z_index = 5
+
+[node name="hell_platforms_spritesheet_2" type="Sprite2D" parent="Map"]
+position = Vector2(3.49, -32.290001)
+texture = SubResource("AtlasTexture_7")
+centered = true
+scale = Vector2(0.04, 0.04)
+modulate = Color(1, 1, 1, 1)
+z_index = 5
+
+[node name="desert_platforms_2" type="Sprite2D" parent="Map"]
+position = Vector2(2.351306, -77.333457)
+texture = SubResource("AtlasTexture_8")
+centered = true
+scale = Vector2(0.04, 0.04)
+modulate = Color(1, 1, 1, 1)
+z_index = 5
+
+[node name="castle_platforms_20" type="Sprite2D" parent="Map"]
+position = Vector2(2.1922, -135.514018)
+texture = SubResource("AtlasTexture_9")
+centered = true
+scale = Vector2(0.034228, 0.034228)
+modulate = Color(1, 1, 1, 1)
+z_index = 5
+
+[node name="hell_platforms_spritesheet_4" type="Sprite2D" parent="Map"]
+position = Vector2(-3.362, -24.796912)
+texture = SubResource("AtlasTexture_10")
+centered = true
+scale = Vector2(0.04, 0.04)
+modulate = Color(1, 1, 1, 1)
+z_index = 5
+
+[node name="wall_01" type="Sprite2D" parent="Map"]
+position = Vector2(0.56, 0.37)
+texture = ExtResource("7_tex")
+centered = true
+scale = Vector2(0.04, 0.04)
+modulate = Color(1, 1, 1, 1)
+z_index = -2
+
+[node name="destroyable_3" type="Sprite2D" parent="Map"]
+position = Vector2(-1.818583, -69.413467)
+texture = SubResource("AtlasTexture_11")
+centered = true
+scale = Vector2(0.04, 0.04)
+modulate = Color(1, 1, 1, 1)
+z_index = 5
+
+[node name="hell_platforms_spritesheet_7" type="Sprite2D" parent="Map"]
+position = Vector2(2.554949, -6.530112)
+texture = SubResource("AtlasTexture_12")
+centered = true
+scale = Vector2(0.04, 0.04)
+modulate = Color(1, 1, 1, 1)
+z_index = 5
+
+[node name="hell_platforms_spritesheet_0" type="Sprite2D" parent="Map"]
+position = Vector2(0, 1.327688)
+texture = SubResource("AtlasTexture_13")
+centered = true
+scale = Vector2(0.04, 0.03972)
+modulate = Color(1, 1, 1, 1)
+z_index = 5
+
+[node name="destroyable_2_1" type="Sprite2D" parent="Map"]
+position = Vector2(4.086428, -72.603851)
+texture = SubResource("AtlasTexture_14")
+centered = true
+scale = Vector2(0.04, 0.04)
+modulate = Color(1, 1, 1, 1)
+z_index = 5
+
+[node name="tree_platforms_5_1" type="Sprite2D" parent="Map"]
+position = Vector2(1.587403, -36.400785)
+texture = SubResource("AtlasTexture_1")
+centered = true
+scale = Vector2(0.040078, 0.040078)
+modulate = Color(1, 1, 1, 1)
+z_index = 5
+
+[node name="castle_platforms_13_1" type="Sprite2D" parent="Map"]
+position = Vector2(-1.09, -120.490001)
+texture = SubResource("AtlasTexture_15")
+centered = true
+scale = Vector2(0.036316, 0.036316)
+modulate = Color(1, 1, 1, 1)
+z_index = 5
+
+[node name="castle_platforms_1" type="Sprite2D" parent="Map"]
+position = Vector2(0.14, -115.150004)
+texture = SubResource("AtlasTexture_16")
+centered = true
+scale = Vector2(0.036244, 0.036244)
+modulate = Color(1, 1, 1, 1)
+z_index = 5
+
+[node name="hell_platforms_spritesheet_3" type="Sprite2D" parent="Map"]
+position = Vector2(0.415949, -18.227612)
+texture = SubResource("AtlasTexture_17")
+centered = true
+scale = Vector2(0.04, 0.039796)
+modulate = Color(1, 1, 1, 1)
+z_index = 5
+
+[node name="destroyable_0_5" type="Sprite2D" parent="Map"]
+position = Vector2(-1.92, -96.489997)
+texture = SubResource("AtlasTexture_6")
+centered = true
+scale = Vector2(0.04, 0.04)
+modulate = Color(1, 1, 1, 1)
+z_index = 5
+
+[node name="desert_platforms_0" type="Sprite2D" parent="Map"]
+position = Vector2(-0.755125, -73.947365)
+texture = SubResource("AtlasTexture_18")
+centered = true
+scale = Vector2(0.04, 0.04)
+modulate = Color(1, 1, 1, 1)
+z_index = 5
+
+[node name="fire_spritesheet_6" type="Sprite2D" parent="Map"]
+position = Vector2(2.803097, 4.822119)
+texture = SubResource("AtlasTexture_19")
+centered = true
+scale = Vector2(0.04, 0.04)
+modulate = Color(1, 1, 1, 1)
+z_index = 0
+
+[node name="fire_spritesheet_0" type="Sprite2D" parent="Map"]
+position = Vector2(2.029799, 4.9635)
+texture = SubResource("AtlasTexture_20")
+centered = true
+scale = Vector2(0.04, 0.04)
+modulate = Color(1, 1, 1, 1)
+z_index = 3
+
+[node name="castle_platforms_18" type="Sprite2D" parent="Map"]
+position = Vector2(-3.0523, -100.769603)
+texture = SubResource("AtlasTexture_21")
+centered = true
+scale = Vector2(0.03684, 0.03684)
+modulate = Color(1, 1, 1, 1)
+z_index = 5
+
+[node name="castle_platforms_4" type="Sprite2D" parent="Map"]
+position = Vector2(-3.5654, -130.885615)
+texture = SubResource("AtlasTexture_22")
+centered = true
+scale = Vector2(0.036424, 0.036424)
+modulate = Color(1, 1, 1, 1)
+z_index = 5
+
+[node name="tree_platforms_4" type="Sprite2D" parent="Map"]
+position = Vector2(-1.66903, -37.418663)
+texture = SubResource("AtlasTexture_23")
+centered = true
+scale = Vector2(0.04, 0.04)
+modulate = Color(1, 1, 1, 1)
+z_index = 5
+
+[node name="castle_platforms_9" type="Sprite2D" parent="Map"]
+position = Vector2(-3.9586, -110.473903)
+texture = SubResource("AtlasTexture_24")
+centered = true
+scale = Vector2(0.035444, 0.035444)
+modulate = Color(1, 1, 1, 1)
+z_index = 5
+
+[node name="castle_platforms_6" type="Sprite2D" parent="Map"]
+position = Vector2(-3.9882, -126.509601)
+texture = SubResource("AtlasTexture_25")
+centered = true
+scale = Vector2(0.038152, 0.038152)
+modulate = Color(1, 1, 1, 1)
+z_index = 5
+
+[node name="hell_platforms_spritesheet_6" type="Sprite2D" parent="Map"]
+position = Vector2(-2.235051, -19.844112)
+texture = SubResource("AtlasTexture_26")
+centered = true
+scale = Vector2(0.04, 0.04)
+modulate = Color(1, 1, 1, 1)
+z_index = 5
+
+[node name="destroyable_2" type="Sprite2D" parent="Map"]
+position = Vector2(2.899773, -64.166054)
+texture = SubResource("AtlasTexture_14")
+centered = true
+scale = Vector2(0.04, 0.04)
+modulate = Color(1, 1, 1, 1)
+z_index = 5
+
+[node name="lavafall_02_0" type="Sprite2D" parent="Camera"]
+position = Vector2(0.375919, -1.528454)
+texture = SubResource("AtlasTexture_27")
+centered = true
+scale = Vector2(0.04, 0.04)
+modulate = Color(1, 1, 1, 1)
+z_index = -4
+
+[node name="desert_platforms_1" type="Sprite2D" parent="Map"]
+position = Vector2(0.728124, -74.870895)
+texture = SubResource("AtlasTexture_28")
+centered = true
+scale = Vector2(0.04, 0.04)
+modulate = Color(1, 1, 1, 1)
+z_index = 5
+
+[node name="fire_spritesheet_3" type="Sprite2D" parent="Map"]
+position = Vector2(2.032344, 4.9355)
+texture = SubResource("AtlasTexture_29")
+centered = true
+scale = Vector2(0.04, 0.04)
+modulate = Color(1, 1, 1, 1)
+z_index = 2
+
+[node name="castle_platforms_13_2" type="Sprite2D" parent="Map"]
+position = Vector2(-1.09, -125.589999)
+texture = SubResource("AtlasTexture_15")
+centered = true
+scale = Vector2(0.036316, 0.036316)
+modulate = Color(1, 1, 1, 1)
+z_index = 5
+
+[node name="lavafall_01_0" type="Sprite2D" parent="Camera"]
+position = Vector2(-1.74881, -2.653311)
+texture = SubResource("AtlasTexture_30")
+centered = true
+scale = Vector2(0.04, 0.04)
+modulate = Color(1, 1, 1, 1)
+z_index = -4
+
+[node name="destroyable_0_1" type="Sprite2D" parent="Map"]
+position = Vector2(0.69, -83.449997)
+texture = SubResource("AtlasTexture_6")
+centered = true
+scale = Vector2(0.04, 0.04)
+modulate = Color(1, 1, 1, 1)
+z_index = 5
+
+[node name="hell_bg_sprites_0" type="Sprite2D" parent="Camera"]
+position = Vector2(-0.020567, -0.838943)
+texture = SubResource("AtlasTexture_31")
+centered = true
+scale = Vector2(0.04, 0.04)
+modulate = Color(1, 1, 1, 1)
+z_index = -5
+
+[node name="destroyable_0_2" type="Sprite2D" parent="Map"]
+position = Vector2(0.63, -88.519997)
+texture = SubResource("AtlasTexture_6")
+centered = true
+scale = Vector2(0.04, 0.04)
+modulate = Color(1, 1, 1, 1)
+z_index = 5
+
+[node name="tree_platforms_2" type="Sprite2D" parent="Map"]
+position = Vector2(2.464253, -48.160636)
+texture = SubResource("AtlasTexture_32")
+centered = true
+scale = Vector2(0.04, 0.04)
+modulate = Color(1, 1, 1, 1)
+z_index = 5
+
+[node name="wall_02" type="Sprite2D" parent="Map"]
+position = Vector2(-1.252169, -18.094112)
+texture = ExtResource("12_tex")
+centered = true
+scale = Vector2(0.04, 0.04)
+modulate = Color(1, 1, 1, 1)
+z_index = 0
+
+[node name="tree_platforms_0" type="Sprite2D" parent="Map"]
+position = Vector2(3.153141, -55.415081)
+texture = SubResource("AtlasTexture_33")
+centered = true
+scale = Vector2(0.04, 0.04)
+modulate = Color(1, 1, 1, 1)
+z_index = 5
+
+[node name="castle_platforms_9_1" type="Sprite2D" parent="Map"]
+position = Vector2(-3.9586, -120.510005)
+texture = SubResource("AtlasTexture_24")
+centered = true
+scale = Vector2(0.035444, 0.035444)
+modulate = Color(1, 1, 1, 1)
+z_index = 5
+
+[node name="destroyable_0_3" type="Sprite2D" parent="Map"]
+position = Vector2(-1.89, -92.43)
+texture = SubResource("AtlasTexture_6")
+centered = true
+scale = Vector2(0.04, 0.04)
+modulate = Color(1, 1, 1, 1)
+z_index = 5
+
+[node name="castle_platforms_12" type="Sprite2D" parent="Map"]
+position = Vector2(-3.954401, -116.31)
+texture = SubResource("AtlasTexture_34")
+centered = true
+scale = Vector2(0.036976, 0.036976)
+modulate = Color(1, 1, 1, 1)
+z_index = 5
+
+[node name="hell_platforms_spritesheet_5" type="Sprite2D" parent="Map"]
+position = Vector2(-2.245051, -15.632112)
+texture = SubResource("AtlasTexture_35")
+centered = true
+scale = Vector2(0.04, 0.04)
+modulate = Color(1, 1, 1, 1)
+z_index = 5
+
+[node name="destroyable_1" type="Sprite2D" parent="Map"]
+position = Vector2(-0.83, -55.419998)
+texture = SubResource("AtlasTexture_4")
+centered = true
+scale = Vector2(0.04, 0.04)
+modulate = Color(1, 1, 1, 1)
+z_index = 5
+
+[node name="destroyable_4_1" type="Sprite2D" parent="Map"]
+position = Vector2(5.059672, -59.522274)
+texture = SubResource("AtlasTexture_36")
+centered = true
+scale = Vector2(0.04, 0.04)
+modulate = Color(1, 1, 1, 1)
+z_index = 5
+
+[node name="Fog" type="Polygon2D" parent="Camera"]
+position = Vector2(0.00483, -0.792315)
+scale = Vector2(8.086265, 22.570158)
+z_index = -3
+color = Color(0.996078, 0.627451, 0.164706, 0.431373)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="tree_platforms_3" type="Sprite2D" parent="Map"]
+position = Vector2(1.36635, -40.367931)
+texture = SubResource("AtlasTexture_37")
+centered = true
+scale = Vector2(0.04, 0.04)
+modulate = Color(1, 1, 1, 1)
+z_index = 5
+
+[node name="desert_platforms_3" type="Sprite2D" parent="Map"]
+position = Vector2(0.140422, -61.745819)
+texture = SubResource("AtlasTexture_38")
+centered = true
+scale = Vector2(0.04, 0.04)
+modulate = Color(1, 1, 1, 1)
+z_index = 5
+
+[node name="destroyable_4" type="Sprite2D" parent="Map"]
+position = Vector2(-4.794864, -59.495274)
+texture = SubResource("AtlasTexture_36")
+centered = true
+scale = Vector2(0.04, 0.04)
+modulate = Color(1, 1, 1, 1)
+z_index = 5
+
+[node name="castle_platforms_13" type="Sprite2D" parent="Map"]
+position = Vector2(-1.09, -115.390002)
+texture = SubResource("AtlasTexture_15")
+centered = true
+scale = Vector2(0.036316, 0.036316)
+modulate = Color(1, 1, 1, 1)
+z_index = 5
+
+[node name="destroyable_0" type="Sprite2D" parent="Map"]
+position = Vector2(-0.583251, -82.466575)
+texture = SubResource("AtlasTexture_6")
+centered = true
+scale = Vector2(0.04, 0.04)
+modulate = Color(1, 1, 1, 1)
+z_index = 5
+
+[node name="hell_platforms_spritesheet_1" type="Sprite2D" parent="Map"]
+position = Vector2(-1.990951, -33.127412)
+texture = SubResource("AtlasTexture_39")
+centered = true
+scale = Vector2(0.040604, 0.040604)
+modulate = Color(1, 1, 1, 1)
+z_index = 5
+
+[node name="walls_105" type="Polygon2D" parent="Map"]
+position = Vector2(-0.255186, -133.10508)
+scale = Vector2(0.092917, 0.106267)
+z_index = 1
+color = Color(0.898039, 0.102729, 0.078431, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="walls_104" type="Polygon2D" parent="Map"]
+position = Vector2(-0.255186, -138.15408)
+scale = Vector2(0.092917, 0.106267)
+z_index = 1
+color = Color(0, 0.432568, 1, 1)
+polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
+
+[node name="UI" parent="." instance=ExtResource("4_ui")]
+
+[connection signal="body_entered" from="CameraDownTrigger" to="." method="_on_camera_down_trigger_body_entered"]
