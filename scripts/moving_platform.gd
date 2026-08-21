@@ -1,10 +1,14 @@
-extends AnimatableBody2D
+extends Node2D
 
 ## Moving platform — a port of the Unity "MovingPlatforms" script.
 ## The platform sits idle until the player is launched past it fast enough,
-## then it travels back and forth between two Marker2D children named
-## PointA and PointB. Because it is an AnimatableBody2D, the resting player
-## is carried along while it moves.
+## then it travels back and forth once between two Marker2D children named
+## PointA and PointB. The platform itself is an AnimatableBody2D, so the
+## resting player is carried along while it moves.
+##
+## Node structure (see moving_platform.tscn):
+##   - Platform (AnimatableBody2D + CollisionShape2D + visuals)
+##   - PointA / PointB (Marker2D travel endpoints)
 
 @export var move_speed := 5.0
 @export var trigger_velocity := 10.0
@@ -24,12 +28,13 @@ func _physics_process(delta: float) -> void:
 		moving = true
 		has_triggered = true
 
+	var platform: AnimatableBody2D = $Platform
 	if moving:
 		var target: Marker2D = $PointB if toward_b else $PointA
-		global_position = global_position.move_toward(
+		platform.global_position = platform.global_position.move_toward(
 			target.global_position, move_speed * delta
 		)
-		if global_position.distance_to(target.global_position) < 0.01:
+		if platform.global_position.distance_to(target.global_position) < 0.01:
 			toward_b = not toward_b
 			moving = false
 

@@ -1,16 +1,43 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=9 format=3]
 
 [ext_resource type="Script" path="res://scenes/ui/ui.gd" id="1_script"]
 [ext_resource type="Texture2D" path="res://assets/sprites/UI/pause.png" id="2_pause"]
+[ext_resource type="FontFile" path="res://assets/fonts/alagard.ttf" id="3_alagard"]
+[ext_resource type="FontFile" path="res://assets/fonts/Pixellari.ttf" id="4_pixellari"]
+[ext_resource type="Texture2D" path="res://assets/sprites/UI/button click.png" id="5_btn"]
+
+[sub_resource type="StyleBoxTexture" id="SbBtnNormal"]
+texture = ExtResource("5_btn")
+texture_margin_left = 8.0
+texture_margin_top = 7.0
+texture_margin_right = 8.0
+texture_margin_bottom = 7.0
+
+[sub_resource type="StyleBoxTexture" id="SbBtnHover"]
+modulate_color = Color(1.2, 1.2, 1.2, 1)
+texture = ExtResource("5_btn")
+texture_margin_left = 8.0
+texture_margin_top = 7.0
+texture_margin_right = 8.0
+texture_margin_bottom = 7.0
+
+[sub_resource type="StyleBoxTexture" id="SbBtnPressed"]
+modulate_color = Color(0.75, 0.75, 0.75, 1)
+texture = ExtResource("5_btn")
+texture_margin_left = 8.0
+texture_margin_top = 7.0
+texture_margin_right = 8.0
+texture_margin_bottom = 7.0
 
 [node name="UI" type="CanvasLayer"]
 process_mode = 3
 script = ExtResource("1_script")
 
 [node name="StatsLabel" type="Label" parent="."]
-layout_mode = 1
 offset_left = 8.0
 offset_top = 8.0
+theme_override_fonts/font = ExtResource("4_pixellari")
+theme_override_font_sizes/font_size = 20
 
 [node name="PauseButton" type="TextureButton" parent="."]
 layout_mode = 1
@@ -24,74 +51,220 @@ offset_bottom = 62.0
 grow_horizontal = 0
 texture_normal = ExtResource("2_pause")
 
-[node name="PauseMenu" type="PanelContainer" parent="."]
+[node name="PauseMenu" type="Control" parent="."]
 visible = false
-layout_mode = 1
-process_mode = 3
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -150.0
-offset_top = -110.0
-offset_right = 150.0
-offset_bottom = 110.0
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="VBox" type="VBoxContainer" parent="PauseMenu"]
-layout_mode = 2
+[node name="Backdrop" type="ColorRect" parent="PauseMenu"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.647059)
 
-[node name="ResumeButton" type="Button" parent="PauseMenu/VBox"]
+[node name="Center" type="CenterContainer" parent="PauseMenu"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="PauseMenu/Center"]
 layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="ResumeButton" type="Button" parent="PauseMenu/Center/VBox"]
+custom_minimum_size = Vector2(420, 96)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_alagard")
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("SbBtnNormal")
+theme_override_styles/hover = SubResource("SbBtnHover")
+theme_override_styles/pressed = SubResource("SbBtnPressed")
 text = "Resume"
 
-[node name="SettingsButton" type="Button" parent="PauseMenu/VBox"]
+[node name="SettingsButton" type="Button" parent="PauseMenu/Center/VBox"]
+custom_minimum_size = Vector2(420, 96)
 layout_mode = 2
+theme_override_fonts/font = ExtResource("3_alagard")
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("SbBtnNormal")
+theme_override_styles/hover = SubResource("SbBtnHover")
+theme_override_styles/pressed = SubResource("SbBtnPressed")
 text = "Settings"
 
-[node name="RestartButton" type="Button" parent="PauseMenu/VBox"]
+[node name="CreditsButton" type="Button" parent="PauseMenu/Center/VBox"]
+custom_minimum_size = Vector2(420, 96)
 layout_mode = 2
+theme_override_fonts/font = ExtResource("3_alagard")
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("SbBtnNormal")
+theme_override_styles/hover = SubResource("SbBtnHover")
+theme_override_styles/pressed = SubResource("SbBtnPressed")
+text = "Credits"
+
+[node name="RestartButton" type="Button" parent="PauseMenu/Center/VBox"]
+custom_minimum_size = Vector2(420, 96)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_alagard")
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("SbBtnNormal")
+theme_override_styles/hover = SubResource("SbBtnHover")
+theme_override_styles/pressed = SubResource("SbBtnPressed")
 text = "Restart Run"
 
-[node name="SettingsPanel" type="PanelContainer" parent="."]
+[node name="WipeSaveButton" type="Button" parent="PauseMenu/Center/VBox"]
+custom_minimum_size = Vector2(420, 96)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_alagard")
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("SbBtnNormal")
+theme_override_styles/hover = SubResource("SbBtnHover")
+theme_override_styles/pressed = SubResource("SbBtnPressed")
+text = "Wipe Save"
+
+[node name="SettingsPanel" type="Control" parent="."]
 visible = false
-layout_mode = 1
-process_mode = 3
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -170.0
-offset_top = -120.0
-offset_right = 170.0
-offset_bottom = 120.0
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="VBox" type="VBoxContainer" parent="SettingsPanel"]
-layout_mode = 2
+[node name="Backdrop" type="ColorRect" parent="SettingsPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.647059)
 
-[node name="MusicSlider" type="HSlider" parent="SettingsPanel/VBox"]
+[node name="Center" type="CenterContainer" parent="SettingsPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="SettingsPanel/Center"]
 layout_mode = 2
-custom_minimum_size = Vector2(220, 0)
-min_value = 0.0
+theme_override_constants/separation = 24
+
+[node name="MusicRow" type="HBoxContainer" parent="SettingsPanel/Center/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="MusicLabel" type="Label" parent="SettingsPanel/Center/VBox/MusicRow"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_alagard")
+theme_override_font_sizes/font_size = 32
+text = "Music Volume"
+
+[node name="MusicSlider" type="HSlider" parent="SettingsPanel/Center/VBox/MusicRow"]
+custom_minimum_size = Vector2(240, 40)
+layout_mode = 2
+size_flags_vertical = 4
 max_value = 1.0
 step = 0.01
 
-[node name="SFXSlider" type="HSlider" parent="SettingsPanel/VBox"]
+[node name="SfxRow" type="HBoxContainer" parent="SettingsPanel/Center/VBox"]
 layout_mode = 2
-custom_minimum_size = Vector2(220, 0)
-min_value = 0.0
+theme_override_constants/separation = 16
+
+[node name="SfxLabel" type="Label" parent="SettingsPanel/Center/VBox/SfxRow"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_alagard")
+theme_override_font_sizes/font_size = 32
+text = "SFX Volume"
+
+[node name="SFXSlider" type="HSlider" parent="SettingsPanel/Center/VBox/SfxRow"]
+custom_minimum_size = Vector2(240, 40)
+layout_mode = 2
+size_flags_vertical = 4
 max_value = 1.0
 step = 0.01
 
-[node name="LiveTimerToggle" type="CheckButton" parent="SettingsPanel/VBox"]
+[node name="LiveTimerToggle" type="CheckButton" parent="SettingsPanel/Center/VBox"]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("3_alagard")
+theme_override_font_sizes/font_size = 32
 text = "Live Timer"
 
-[node name="BackButton" type="Button" parent="SettingsPanel/VBox"]
+[node name="BackButton" type="Button" parent="SettingsPanel/Center/VBox"]
+custom_minimum_size = Vector2(420, 96)
 layout_mode = 2
+theme_override_fonts/font = ExtResource("3_alagard")
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("SbBtnNormal")
+theme_override_styles/hover = SubResource("SbBtnHover")
+theme_override_styles/pressed = SubResource("SbBtnPressed")
+text = "Back"
+
+[node name="CreditsPanel" type="Control" parent="."]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Backdrop" type="ColorRect" parent="CreditsPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.647059)
+
+[node name="Center" type="CenterContainer" parent="CreditsPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="CreditsPanel/Center"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Title" type="Label" parent="CreditsPanel/Center/VBox"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_alagard")
+theme_override_font_sizes/font_size = 56
+text = "Rising Demon"
+horizontal_alignment = 1
+
+[node name="Body" type="Label" parent="CreditsPanel/Center/VBox"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_alagard")
+theme_override_font_sizes/font_size = 32
+text = "A game by Red Zebra Games"
+horizontal_alignment = 1
+
+[node name="Spacer" type="Control" parent="CreditsPanel/Center/VBox"]
+custom_minimum_size = Vector2(0, 16)
+layout_mode = 2
+
+[node name="BackButton" type="Button" parent="CreditsPanel/Center/VBox"]
+custom_minimum_size = Vector2(420, 96)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_alagard")
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("SbBtnNormal")
+theme_override_styles/hover = SubResource("SbBtnHover")
+theme_override_styles/pressed = SubResource("SbBtnPressed")
 text = "Back"

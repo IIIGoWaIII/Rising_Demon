@@ -6,9 +6,10 @@ extends CharacterBody2D
 
 # Physics constants (match the original Unity numbers).
 const GRAVITY := 29.43            # Unity 9.81 * gravityScale 3
-const POWER := 10.0
+const POWER := 4.1                # Unity scene value: impulse = drag * 4.1 (mass 1)
 const MAX_DRAG := 5.0
 const WALL_RESTITUTION := 0.3
+const BOUNCE_MIN_SPEED := 2.0     # below this impact speed, slide instead of bouncing
 const GIGAFALL_SPEED := 20.0      # velocity.y > 20 (fast fall) triggers gigafall
 
 # Public state read by the level / camera scripts.
@@ -35,8 +36,6 @@ var _wall_contact_prev := false
 
 func _ready() -> void:
 	add_to_group("player")
-	_build_sprite_frames()
-	$Sprite.play("idle")
 	jumps_count = SaveManager.get_jumps_count()
 	falls_count = SaveManager.get_falls_count()
 	global_position = SaveManager.get_position()
@@ -75,6 +74,7 @@ func _physics_process(delta: float) -> void:
 			if n.y < -0.5:
 				if prev_velocity.y > GIGAFALL_SPEED:
 					AudioManager.play("gigafall")
+					$GigafallDust.restart()
 					falls_count += 1
 					SaveManager.set_falls_count(falls_count)
 					SaveManager.write_save()
@@ -119,10 +119,14 @@ func _bounce_velocity(v: Vector2, n: Vector2, restitution: float) -> Vector2:
 	# restitution, leaving the tangential component untouched. This resolves both
 	# side-wall and underside hits; for a pure horizontal side hit it reduces to
 	# v.x = -v.x * restitution, matching the original port behavior.
-	var into_surface := v.dot(n)
-	if into_surface >= 0.0:
+	var into_surface := -v.dot(n)
+	if into_surface <= 0.0:
 		return v
-	return v - (1.0 + restitution) * into_surface * n
+	if into_surface < BOUNCE_MIN_SPEED:
+		# Gentle contact: kill the into-surface component and slide along the
+		# surface instead of micro-bouncing (prevents jittery edge bounces).
+		return v + v.dot(n) * n
+	return v - (1.0 + restitution) * v.dot(n) * n
 
 
 func _handle_drag_input() -> void:
@@ -154,6 +158,8 @@ func _handle_drag_input() -> void:
 			gigafall_active = false
 			gigajump_dust = false
 			AudioManager.play("jump")
+			if force.length() > 10.0:
+				$JumpDust.restart()
 			jumps_count += 1
 			GameTimer.start()
 			SaveManager.set_jumps_count(jumps_count)
@@ -190,32 +196,3 @@ func _update_animation() -> void:
 	if new_anim != current_anim:
 		current_anim = new_anim
 		$Sprite.play(new_anim)
-
-
-func _build_sprite_frames() -> void:
-	var sheet := load("res://assets/sprites/player/character_spritesheet.png") as Texture2D
-	var giga := load("res://assets/sprites/player/gigafall.png") as Texture2D
-
-	var frames := SpriteFrames.new()
-
-	var anims := {
-		"idle": [0, 32, 64, 96],
-		"crouch": [128, 160, 192, 224],
-		"jump": [288],
-		"falling": [256],
-		"sliding": [256],
-	}
-	for anim_name: String in anims:
-		frames.add_animation(anim_name)
-		frames.set_animation_speed(anim_name, 12.0)
-		for x: int in anims[anim_name]:
-			var at := AtlasTexture.new()
-			at.atlas = sheet
-			at.region = Rect2(x, 0, 32, 32)
-			frames.add_frame(anim_name, at)
-
-	frames.add_animation("gigafall")
-	frames.set_animation_speed("gigafall", 12.0)
-	frames.add_frame("gigafall", giga)
-
-	$Sprite.sprite_frames = frames

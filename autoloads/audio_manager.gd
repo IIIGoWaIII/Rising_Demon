@@ -4,6 +4,7 @@ extends Node
 ## music/SFX bus volume control. Volumes are sourced from SaveManager.
 
 const MUSIC_STREAM := "res://assets/audio/music/witness---extended-version by oliver-michael Artlist.mp3"
+const MUSIC_VOLUME := 0.507      # Unity Hell Biome Theme AudioSource volume
 
 const SFX_STREAMS := {
 	"jump": "res://assets/audio/jump.wav",
@@ -36,6 +37,7 @@ func _ready() -> void:
 	_music_player = AudioStreamPlayer.new()
 	_music_player.stream = load(MUSIC_STREAM) as AudioStream
 	_music_player.bus = "Music"
+	_music_player.volume_db = linear_to_db(MUSIC_VOLUME)
 	add_child(_music_player)
 
 
@@ -99,7 +101,8 @@ func fade_music_out(duration: float) -> void:
 	_fade_tween.tween_callback(stop_music)
 
 
-func _set_bus_volume(bus: int, volume_db: float) -> void:
+func _set_bus_volume(volume_db: float, bus: int) -> void:
+	# tween_method supplies the interpolated volume as the first argument.
 	AudioServer.set_bus_volume_db(bus, volume_db)
 
 

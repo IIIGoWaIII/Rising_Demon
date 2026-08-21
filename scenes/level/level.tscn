@@ -1,4 +1,4 @@
-[gd_scene load_steps=56 format=3]
+[gd_scene load_steps=62 format=3]
 
 [ext_resource type="Script" path="res://scenes/level/level.gd" id="1_script"]
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="3_player"]
@@ -15,9 +15,17 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/hell/lavafall_01.png" id="10_tex"]
 [ext_resource type="Texture2D" path="res://assets/sprites/hell/hell_bg_sprites.png" id="11_tex"]
 [ext_resource type="Texture2D" path="res://assets/sprites/hell/wall_02 1.png" id="12_tex"]
+[ext_resource type="PackedScene" path="res://scenes/level/destroyable_platform.tscn" id="5_destroyable"]
+[ext_resource type="PackedScene" path="res://scenes/level/moving_platform.tscn" id="6_moving"]
+[ext_resource type="Script" path="res://scripts/npc_text.gd" id="7_npcscript"]
+[ext_resource type="Script" path="res://scripts/theme_zone.gd" id="8_themescript"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_trigger"]
-size = Vector2(6, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_npc"]
+size = Vector2(8.522386, 12.587791)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_theme"]
+size = Vector2(8.857143, 53.128574)
 [sub_resource type="AtlasTexture" id="AtlasTexture_1"]
 atlas = ExtResource("1_tex")
 region = Rect2(83, 480, 43, 37)
@@ -132,6 +140,9 @@ region = Rect2(25, 380, 145, 37)
 atlas = ExtResource("5_tex")
 region = Rect2(22, 396, 50, 157)
 [sub_resource type="AtlasTexture" id="AtlasTexture_39"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_screen_wall"]
+size = Vector2(21.032047, 1)
+
 atlas = ExtResource("4_tex")
 region = Rect2(205, 1, 103, 107)
 
@@ -143,14 +154,6 @@ zoom = Vector2(89.66, 89.66)
 
 [node name="Player" parent="." instance=ExtResource("3_player")]
 position = Vector2(1.18, 4.681)
-
-[node name="CameraDownTrigger" type="Area2D" parent="."]
-collision_layer = 16
-collision_mask = 1
-position = Vector2(0, -8)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="CameraDownTrigger"]
-shape = SubResource("RectangleShape2D_trigger")
 
 [node name="Map" type="Node2D" parent="."]
 
@@ -192,13 +195,8 @@ collision_layer = 4
 position = Vector2(-4.53, 0.01)
 rotation_degrees = -90
 z_index = 0
-scale = Vector2(21.032047, 1)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Camera/Wall_Left"]
-shape = SubResource("RectangleShape2D_3")
-[node name="Polygon2D" type="Polygon2D" parent="Camera/Wall_Left"]
-color = Color(0.811765, 0.811765, 0.811765, 1)
-polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
-
+shape = SubResource("RectangleShape2D_screen_wall")
 [node name="Ground_23" type="StaticBody2D" parent="Map"]
 collision_layer = 2
 position = Vector2(4.606786, -55.486195)
@@ -469,8 +467,9 @@ position = Vector2(3.03, -7.02)
 z_index = 0
 scale = Vector2(1, 1)
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Map/Square"]
-polygon = PackedVector2Array(1.799345, 1.799085, -1.825077, -1.79656, -1.825077, -1.825077, 1.825077, -1.825077, 1.825077, 1.825077)
+polygon = PackedVector2Array(1.799345, -1.799085, -1.825077, 1.79656, -1.825077, 1.825077, 1.825077, 1.825077, 1.825077, -1.825077)
 [node name="Sprite2D" type="Sprite2D" parent="Map/Square"]
+flip_v = true
 texture = ExtResource("8_tex")
 centered = true
 scale = Vector2(0.014258, 0.014258)
@@ -625,8 +624,9 @@ position = Vector2(0.227469, -26.929606)
 z_index = 0
 scale = Vector2(1, 1)
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Map/Square_2"]
-polygon = PackedVector2Array(1.077201, 1.077045, -1.092605, -1.075534, -1.092605, -1.092605, 1.092605, -1.092605, 1.092605, 1.092605)
+polygon = PackedVector2Array(1.077201, -1.077045, -1.092605, 1.075534, -1.092605, 1.092605, 1.092605, 1.092605, 1.092605, -1.092605)
 [node name="Sprite2D" type="Sprite2D" parent="Map/Square_2"]
+flip_v = true
 texture = ExtResource("8_tex")
 centered = true
 scale = Vector2(0.008536, 0.008536)
@@ -748,8 +748,9 @@ position = Vector2(1.001086, -132.876093)
 z_index = 0
 scale = Vector2(1, 1)
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Map/Square_5"]
-polygon = PackedVector2Array(1.368961, 1.362224, -1.388538, -1.360313, -1.388538, -1.381905, 1.388538, -1.381905, 1.388538, 1.381905)
+polygon = PackedVector2Array(1.368961, -1.362224, -1.388538, 1.360313, -1.388538, 1.381905, 1.388538, 1.381905, 1.388538, -1.381905)
 [node name="Sprite2D" type="Sprite2D" parent="Map/Square_5"]
+flip_v = true
 texture = ExtResource("8_tex")
 centered = true
 scale = Vector2(0.010848, 0.010796)
@@ -771,13 +772,8 @@ collision_layer = 4
 position = Vector2(4.53, 0.05)
 rotation_degrees = -90
 z_index = 0
-scale = Vector2(21.032047, 1)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Camera/Wall_Right"]
-shape = SubResource("RectangleShape2D_3")
-[node name="Polygon2D" type="Polygon2D" parent="Camera/Wall_Right"]
-color = Color(0.811321, 0.811321, 0.811321, 1)
-polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
-
+shape = SubResource("RectangleShape2D_screen_wall")
 [node name="walls_69" type="StaticBody2D" parent="Map"]
 collision_layer = 4
 position = Vector2(-3.957313, -114.890003)
@@ -795,8 +791,9 @@ position = Vector2(-2.078832, -33.22461)
 z_index = 0
 scale = Vector2(1, 1)
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Map/Square_1"]
-polygon = PackedVector2Array(2.036679, 2.036384, -2.065805, -2.033527, -2.065805, -2.065805, 2.065805, -2.065805, 2.065805, 2.065805)
+polygon = PackedVector2Array(2.036679, -2.036384, -2.065805, 2.033527, -2.065805, 2.065805, 2.065805, 2.065805, 2.065805, -2.065805)
 [node name="Sprite2D" type="Sprite2D" parent="Map/Square_1"]
+flip_v = true
 texture = ExtResource("8_tex")
 centered = true
 scale = Vector2(0.016139, 0.016139)
@@ -874,8 +871,9 @@ position = Vector2(-3.989914, -116.912793)
 z_index = 0
 scale = Vector2(1, 1)
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Map/Square_7"]
-polygon = PackedVector2Array(0.948553, 0.943885, -0.962118, -0.942561, -0.962118, -0.957522, 0.962118, -0.957522, 0.962118, 0.957522)
+polygon = PackedVector2Array(0.948553, -0.943885, -0.962118, 0.942561, -0.962118, 0.957522, 0.962118, 0.957522, 0.962118, -0.957522)
 [node name="Sprite2D" type="Sprite2D" parent="Map/Square_7"]
+flip_v = true
 texture = ExtResource("8_tex")
 centered = true
 scale = Vector2(0.007517, 0.007481)
@@ -1008,8 +1006,9 @@ position = Vector2(-4.030314, -126.517793)
 z_index = 0
 scale = Vector2(1, 1)
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Map/Square_8"]
-polygon = PackedVector2Array(0.922323, 1.50353, -0.935513, -1.50142, -0.935513, -1.525252, 0.935513, -1.525252, 0.935513, 1.525252)
+polygon = PackedVector2Array(0.922323, -1.50353, -0.935513, 1.50142, -0.935513, 1.525252, 0.935513, 1.525252, 0.935513, -1.525252)
 [node name="Sprite2D" type="Sprite2D" parent="Map/Square_8"]
+flip_v = true
 texture = ExtResource("8_tex")
 centered = true
 scale = Vector2(0.007309, 0.011916)
@@ -1197,8 +1196,9 @@ position = Vector2(0.378069, -64.256409)
 z_index = 0
 scale = Vector2(1, 1)
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Map/Square_3"]
-polygon = PackedVector2Array(0.515391, 0.515317, -0.522762, -0.514594, -0.522762, -0.522762, 0.522762, -0.522762, 0.522762, 0.522762)
+polygon = PackedVector2Array(0.515391, -0.515317, -0.522762, 0.514594, -0.522762, 0.522762, 0.522762, 0.522762, 0.522762, -0.522762)
 [node name="Sprite2D" type="Sprite2D" parent="Map/Square_3"]
+flip_v = true
 texture = ExtResource("8_tex")
 centered = true
 scale = Vector2(0.004084, 0.004084)
@@ -1353,8 +1353,9 @@ position = Vector2(0.720686, -75.207393)
 z_index = 0
 scale = Vector2(1, 1)
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Map/Square_4"]
-polygon = PackedVector2Array(0.205056, 0.205026, -0.207988, -0.204738, -0.207988, -0.207988, 0.207988, -0.207988, 0.207988, 0.207988)
+polygon = PackedVector2Array(0.205056, -0.205026, -0.207988, 0.204738, -0.207988, 0.207988, 0.207988, 0.207988, 0.207988, -0.207988)
 [node name="Sprite2D" type="Sprite2D" parent="Map/Square_4"]
+flip_v = true
 texture = ExtResource("8_tex")
 centered = true
 scale = Vector2(0.001625, 0.001625)
@@ -1388,8 +1389,9 @@ position = Vector2(1.567686, -121.806093)
 z_index = 0
 scale = Vector2(1, 1)
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Map/Square_9"]
-polygon = PackedVector2Array(0.734089, 0.733983, -0.744587, -0.732953, -0.744587, -0.744587, 0.744587, -0.744587, 0.744587, 0.744587)
+polygon = PackedVector2Array(0.734089, -0.733983, -0.744587, 0.732953, -0.744587, 0.744587, 0.744587, 0.744587, 0.744587, -0.744587)
 [node name="Sprite2D" type="Sprite2D" parent="Map/Square_9"]
+flip_v = true
 texture = ExtResource("8_tex")
 centered = true
 scale = Vector2(0.005817, 0.005817)
@@ -1885,8 +1887,9 @@ position = Vector2(-0.779314, -75.686093)
 z_index = 0
 scale = Vector2(1, 1)
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Map/Square_3_1"]
-polygon = PackedVector2Array(0.205056, 0.205026, -0.207988, -0.204738, -0.207988, -0.207988, 0.207988, -0.207988, 0.207988, 0.207988)
+polygon = PackedVector2Array(0.205056, -0.205026, -0.207988, 0.204738, -0.207988, 0.207988, 0.207988, 0.207988, 0.207988, -0.207988)
 [node name="Sprite2D" type="Sprite2D" parent="Map/Square_3_1"]
+flip_v = true
 texture = ExtResource("8_tex")
 centered = true
 scale = Vector2(0.001625, 0.001625)
@@ -1931,8 +1934,9 @@ position = Vector2(0.674086, -110.092893)
 z_index = 0
 scale = Vector2(1, 1)
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Map/Square_6"]
-polygon = PackedVector2Array(1.386906, 1.386706, -1.40674, -1.38476, -1.40674, -1.40674, 1.40674, -1.40674, 1.40674, 1.40674)
+polygon = PackedVector2Array(1.386906, -1.386706, -1.40674, 1.38476, -1.40674, 1.40674, 1.40674, 1.40674, 1.40674, -1.40674)
 [node name="Sprite2D" type="Sprite2D" parent="Map/Square_6"]
+flip_v = true
 texture = ExtResource("8_tex")
 centered = true
 scale = Vector2(0.01099, 0.01099)
@@ -1949,14 +1953,11 @@ shape = SubResource("RectangleShape2D_3")
 color = Color(0.219608, 0.015686, 0.188235, 1)
 polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
 
-[node name="walls_103" type="StaticBody2D" parent="Map"]
 collision_layer = 4
 position = Vector2(-0.260639, -135.154008)
 z_index = 1
 scale = Vector2(1.005845, 0.105215)
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/walls_103"]
 shape = SubResource("RectangleShape2D_3")
-[node name="Polygon2D" type="Polygon2D" parent="Map/walls_103"]
 color = Color(0.896226, 0.70107, 0.080322, 1)
 polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
 
@@ -2004,36 +2005,27 @@ shape = SubResource("RectangleShape2D_3")
 color = Color(0.896226, 0.70107, 0.080322, 1)
 polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
 
-[node name="Destroyable_Platform" type="StaticBody2D" parent="Map"]
 collision_layer = 2
 position = Vector2(-1.0181, -68.3622)
 z_index = 0
 scale = Vector2(1.83565, 1.100893)
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Destroyable_Platform"]
 shape = SubResource("RectangleShape2D_3")
-[node name="Polygon2D" type="Polygon2D" parent="Map/Destroyable_Platform"]
 color = Color(1, 0.935452, 0.730189, 1)
 polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
 
-[node name="Moveing_Platform" type="StaticBody2D" parent="Map"]
 collision_layer = 2
 position = Vector2(-0.261786, -135.61908)
 z_index = 0
 scale = Vector2(1, 1)
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Moveing_Platform"]
 shape = SubResource("RectangleShape2D_3")
-[node name="Polygon2D" type="Polygon2D" parent="Map/Moveing_Platform"]
 color = Color(1, 1, 1, 1)
 polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
 
-[node name="walls_102" type="StaticBody2D" parent="Map"]
 collision_layer = 4
 position = Vector2(0.23423, -135.610833)
 z_index = 1
 scale = Vector2(0.081291, 0.961858)
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/walls_102"]
 shape = SubResource("RectangleShape2D_3")
-[node name="Polygon2D" type="Polygon2D" parent="Map/walls_102"]
 color = Color(0.896226, 0.70107, 0.080322, 1)
 polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
 
@@ -2460,20 +2452,87 @@ scale = Vector2(0.040604, 0.040604)
 modulate = Color(1, 1, 1, 1)
 z_index = 5
 
-[node name="walls_105" type="Polygon2D" parent="Map"]
 position = Vector2(-0.255186, -133.10508)
 scale = Vector2(0.092917, 0.106267)
 z_index = 1
 color = Color(0.898039, 0.102729, 0.078431, 1)
 polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
 
-[node name="walls_104" type="Polygon2D" parent="Map"]
 position = Vector2(-0.255186, -138.15408)
 scale = Vector2(0.092917, 0.106267)
 z_index = 1
 color = Color(0, 0.432568, 1, 1)
 polygon = PackedVector2Array(-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5)
 
+[node name="Destroyable_1_1" parent="Map" instance=ExtResource("5_destroyable")]
+position = Vector2(0.11244, -72.575867)
+
+[node name="Destroyable_0_4" parent="Map" instance=ExtResource("5_destroyable")]
+position = Vector2(1.76, -92.52)
+
+[node name="Destroyable_3" parent="Map" instance=ExtResource("5_destroyable")]
+position = Vector2(-1.818583, -69.413467)
+
+[node name="Destroyable_2_1" parent="Map" instance=ExtResource("5_destroyable")]
+position = Vector2(4.086428, -72.603851)
+
+[node name="Destroyable_0_5" parent="Map" instance=ExtResource("5_destroyable")]
+position = Vector2(-1.92, -96.49)
+
+[node name="Destroyable_2" parent="Map" instance=ExtResource("5_destroyable")]
+position = Vector2(2.899773, -64.166054)
+
+[node name="Destroyable_0_1" parent="Map" instance=ExtResource("5_destroyable")]
+position = Vector2(0.69, -83.45)
+
+[node name="Destroyable_0_2" parent="Map" instance=ExtResource("5_destroyable")]
+position = Vector2(0.63, -88.52)
+
+[node name="Destroyable_0_3" parent="Map" instance=ExtResource("5_destroyable")]
+position = Vector2(-1.89, -92.43)
+
+[node name="Destroyable_1" parent="Map" instance=ExtResource("5_destroyable")]
+position = Vector2(-0.83, -55.42)
+
+[node name="Destroyable_4_1" parent="Map" instance=ExtResource("5_destroyable")]
+position = Vector2(5.059672, -59.522274)
+
+[node name="Destroyable_4" parent="Map" instance=ExtResource("5_destroyable")]
+position = Vector2(-4.794864, -59.495274)
+
+[node name="Destroyable_0" parent="Map" instance=ExtResource("5_destroyable")]
+position = Vector2(-0.583251, -82.466575)
+
+[node name="Moveing_Platform" parent="Map" instance=ExtResource("6_moving")]
+position = Vector2(-0.261786, -135.61908)
+
+[node name="FucktardNPC" type="Area2D" parent="."]
+position = Vector2(0.00693, -0.18111)
+z_index = 10
+collision_layer = 0
+collision_mask = 1
+script = ExtResource("7_npcscript")
+lines = PackedStringArray("", "Ohh, so you are going for that artifact... don't get your hopes up.", "You're already back?", "Ha ha ha hahaha ha haha...", "Don't even try anymore.", "You're not gonna make it anyway.", "Just sit with me here.", "")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FucktardNPC"]
+shape = SubResource("RectangleShape2D_npc")
+
+[node name="Label" type="Label" parent="FucktardNPC"]
+offset_left = -156.2
+offset_top = 204.7
+offset_right = 282.5
+offset_bottom = 379.6
+theme_override_font_sizes/font_size = 24
+autowrap_mode = 2
+
+[node name="HellBiomeTheme" type="Area2D" parent="."]
+position = Vector2(-0.097403, -21.096758)
+collision_layer = 0
+collision_mask = 1
+script = ExtResource("8_themescript")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HellBiomeTheme"]
+shape = SubResource("RectangleShape2D_theme")
+
 [node name="UI" parent="." instance=ExtResource("4_ui")]
 
-[connection signal="body_entered" from="CameraDownTrigger" to="." method="_on_camera_down_trigger_body_entered"]

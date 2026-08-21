@@ -25,9 +25,10 @@ var hold_timer := 0.0
 
 
 func _ready() -> void:
+	add_to_group("npc_text")
 	if lines.is_empty():
 		return
-	Label.visible = false
+	$Label.visible = false
 	current_line = SaveManager.get_npc_progress(npc_index)
 	if current_line >= lines.size():
 		current_line = lines.size() - 1
@@ -44,7 +45,7 @@ func _on_body_entered(body: Node2D) -> void:
 		typing = true
 		char_timer = 0.0
 		hold_timer = 0.0
-		Label.visible_characters = 0
+		$Label.visible_characters = 0
 		first_interaction = false
 		SaveManager.set_npc_progress(npc_index, current_line)
 		SaveManager.write_save()
@@ -59,23 +60,23 @@ func _on_body_exited(body: Node2D) -> void:
 
 func _process(delta: float) -> void:
 	if not typing:
-		Label.visible = false
+		$Label.visible = false
 		return
 
-	Label.visible = true
-	Label.text = lines[current_line]
+	$Label.visible = true
+	$Label.text = lines[current_line]
 
-	if Label.visible_characters < Label.text.length():
+	if $Label.visible_characters < $Label.text.length():
 		char_timer += delta
 		if char_timer >= CHAR_INTERVAL:
 			char_timer = 0.0
-			Label.visible_characters += 1
+			$Label.visible_characters += 1
 	else:
 		hold_timer += delta
 		if hold_timer >= HOLD_TIME:
 			typing = false
 			did_exit = false
-			Label.visible = false
+			$Label.visible = false
 
 
 ## Used by the pause-menu restart later: forget progress and start over.
@@ -86,4 +87,4 @@ func reset() -> void:
 	char_timer = 0.0
 	hold_timer = 0.0
 	first_interaction = true
-	Label.visible = false
+	$Label.visible = false

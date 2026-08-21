@@ -1,0 +1,49 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/moving_platform.gd" id="1_script"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_platform"]
+size = Vector2(1.307, 1.101)
+
+[node name="MovingPlatform" type="Node2D"]
+script = ExtResource("1_script")
+
+[node name="Platform" type="AnimatableBody2D" parent="."]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform"]
+shape = SubResource("RectangleShape2D_platform")
+
+[node name="BarLeft" type="Polygon2D" parent="Platform"]
+position = Vector2(-0.6476, -0.002)
+color = Color(0.896226, 0.70107, 0.080322, 1)
+polygon = PackedVector2Array(-0.05605, -0.53765, 0.05605, -0.53765, 0.05605, 0.53765, -0.05605, 0.53765)
+
+[node name="BarRight" type="Polygon2D" parent="Platform"]
+position = Vector2(0.6483, -0.004)
+color = Color(0.896226, 0.70107, 0.080322, 1)
+polygon = PackedVector2Array(-0.05315, -0.5296, 0.05315, -0.5296, 0.05315, 0.5296, -0.05315, 0.5296)
+
+[node name="BarBottom" type="Polygon2D" parent="Platform"]
+position = Vector2(0.0015, 0.5121)
+color = Color(0.896226, 0.70107, 0.080322, 1)
+polygon = PackedVector2Array(-0.65725, -0.05795, 0.65725, -0.05795, 0.65725, 0.05795, -0.65725, 0.05795)
+
+[node name="PointA" type="Marker2D" parent="."]
+position = Vector2(0.00863, 2.7677)
+
+[node name="DotA" type="Polygon2D" parent="."]
+position = Vector2(0.00863, 2.7677)
+z_index = 1
+color = Color(0.898039, 0.102729, 0.078431, 1)
+polygon = PackedVector2Array(-0.06075, -0.0585, 0.06075, -0.0585, 0.06075, 0.0585, -0.06075, 0.0585)
+
+[node name="PointB" type="Marker2D" parent="."]
+position = Vector2(0.00863, -2.7907)
+
+[node name="DotB" type="Polygon2D" parent="."]
+position = Vector2(0.00863, -2.7907)
+z_index = 1
+color = Color(0, 0.432568, 1, 1)
+polygon = PackedVector2Array(-0.06075, -0.0585, 0.06075, -0.0585, 0.06075, 0.0585, -0.06075, 0.0585)
